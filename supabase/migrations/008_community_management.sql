@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS public.school_records (
   partnership_status TEXT DEFAULT 'none' CHECK (partnership_status IN ('none', 'active', 'inactive')),
   partnership_start_date DATE,
   notes TEXT,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS public.community_records (
   contact_person TEXT,
   contact_phone TEXT,
   notes TEXT,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS public.field_visits (
   findings TEXT,
   recommendations TEXT,
   report_url TEXT,
-  conducted_by UUID REFERENCES auth.users(id),
+  conducted_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
 
@@ -62,9 +62,9 @@ CREATE TABLE IF NOT EXISTS public.volunteer_assignments (
   end_date DATE,
   status TEXT DEFAULT 'assigned' CHECK (status IN ('assigned', 'in_progress', 'completed', 'cancelled')),
   hours_worked DECIMAL(5, 2) DEFAULT 0,
-  supervisor_id UUID REFERENCES auth.users(id),
+  supervisor_id UUID,
   notes TEXT,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );

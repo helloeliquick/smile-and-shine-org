@@ -56,7 +56,7 @@ export function SmileHeader() {
         { label: 'Our Values', href: '#values' },
         { label: 'Our Leadership', href: '#leadership' },
         { label: 'Our Approach', href: '#approach' },
-        { label: 'Our Partners', href: '#partners' },
+        { label: 'Our Partners', href: '/partners' },
       ],
     },
     {
@@ -159,10 +159,10 @@ export function SmileHeader() {
       {/* Main Header */}
       <header className={`fixed left-0 right-0 w-full z-50 transition-all duration-300 bg-white shadow-md ${headerContent?.top_bar?.show_top_bar !== false ? 'top-[44px]' : 'top-0'}`}>
         <div className="container mx-auto">
-          <nav className="flex items-center justify-between h-20 px-4">
+          <nav className="flex items-center justify-between h-20 pr-4">
             {/* Logo */}
-            <div className="flex items-center">
-              <Link href="/" className="flex items-center">
+            <div className="flex items-center pl-0">
+              <Link href="/" className="flex items-center pl-0">
                 {headerContent?.logo?.image_url && headerContent.logo.image_url.length > 0 ? (
                   <img
                     src={`${headerContent.logo.image_url}${headerContent.logo.image_url.includes('?') ? '&' : '?'}t=${Date.now()}`}

@@ -4,11 +4,13 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { createClient } from '@supabase/supabase-js'
-import { RefreshCw, CheckCircle, XCircle, Clock } from 'lucide-react'
+import { RefreshCw, CheckCircle, XCircle, Clock, Upload, X } from 'lucide-react'
+import { uploadImage } from '@/lib/upload'
 
 export default function PartnershipApplicationsPage() {
   const [applications, setApplications] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [uploadingId, setUploadingId] = useState<string | null>(null)
 
   const fetchApplications = async () => {
     setLoading(true)
@@ -50,6 +52,42 @@ export default function PartnershipApplicationsPage() {
     }
   }
 
+  const handleLogoUpload = async (id: string, file: File) => {
+    setUploadingId(id)
+    try {
+      const url = await uploadImage(file)
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+      )
+      await supabase
+        .from('partnership_applications')
+        .update({ logo_url: url })
+        .eq('id', id)
+      fetchApplications()
+    } catch (error) {
+      console.error('Error uploading logo:', error)
+    } finally {
+      setUploadingId(null)
+    }
+  }
+
+  const handleLogoRemove = async (id: string) => {
+    try {
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+      )
+      await supabase
+        .from('partnership_applications')
+        .update({ logo_url: null })
+        .eq('id', id)
+      fetchApplications()
+    } catch (error) {
+      console.error('Error removing logo:', error)
+    }
+  }
+
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'Approved': return <CheckCircle className="w-5 h-5 text-green-500" />
@@ -85,13 +123,24 @@ export default function PartnershipApplicationsPage() {
             <Card key={app.id}>
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle>{app.organization_name}</CardTitle>
+                  <div className="flex items-center gap-4">
+                    {app.logo_url ? (
+                      <img src={app.logo_url} alt={app.organization_name} className="h-16 w-16 object-contain" />
+                    ) : (
+                      <div className="h-16 w-16 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 text-xs">
+                        No Logo
+                      </div>
+                    )}
+                    <div>
+                      <CardTitle>{app.organization_name}</CardTitle>
+                      <CardDescription>{app.contact_person} • {app.email}</CardDescription>
+                    </div>
+                  </div>
                   <div className="flex items-center gap-2">
                     {getStatusIcon(app.status)}
                     <span className="text-sm">{app.status}</span>
                   </div>
                 </div>
-                <CardDescription>{app.contact_person} • {app.email}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2 text-sm">
@@ -101,9 +150,26 @@ export default function PartnershipApplicationsPage() {
                   <p><span className="font-semibold">Description:</span> {app.description}</p>
                   <p className="text-smile-charcoal/50 text-xs">Submitted: {new Date(app.submitted_at).toLocaleString()}</p>
                 </div>
-                <div className="flex gap-2 mt-4">
+                <div className="flex gap-2 mt-4 flex-wrap">
                   <Button size="sm" onClick={() => updateStatus(app.id, 'Approved')} variant="outline" className="text-green-600 hover:text-green-700">Approve</Button>
                   <Button size="sm" onClick={() => updateStatus(app.id, 'Rejected')} variant="outline" className="text-red-600 hover:text-red-700">Reject</Button>
+                  <div className="flex items-center gap-2 ml-auto">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0]
+                        if (file) handleLogoUpload(app.id, file)
+                      }}
+                      disabled={uploadingId === app.id}
+                      className="text-xs"
+                    />
+                    {app.logo_url && (
+                      <Button size="sm" variant="ghost" onClick={() => handleLogoRemove(app.id)}>
+                        <X className="w-4 h-4" />
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </CardContent>
             </Card>

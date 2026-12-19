@@ -69,22 +69,27 @@ export function SmileHero() {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-[64px] overflow-hidden">
-      {/* Background Image Carousel - No background color fallback */}
+      {/* Background Image Carousel - Cross-fade transition */}
       <div className="absolute inset-0 z-0">
         {images.length > 0 ? (
           <>
-            <img
-              src={`${images[currentImageIndex]}${images[currentImageIndex].includes('?') ? '&' : '?'}t=${Date.now()}`}
-              alt="Smile & Shine Foundation"
-              className="w-full h-full object-cover transition-opacity duration-1000"
-              key={images[currentImageIndex]}
-              onError={(e) => {
-                console.error('Hero image failed to load:', images[currentImageIndex])
-              }}
-              onLoad={() => {
-                console.log('Hero image loaded successfully:', images[currentImageIndex])
-              }}
-            />
+            {/* All images stacked for cross-fade */}
+            {images.map((img, index) => (
+              <img
+                key={img}
+                src={`${img}${img.includes('?') ? '&' : '?'}t=${Date.now()}`}
+                alt="Smile & Shine Foundation"
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+                  index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+                }`}
+                onError={(e) => {
+                  console.error('Hero image failed to load:', img)
+                }}
+                onLoad={() => {
+                  console.log('Hero image loaded successfully:', img)
+                }}
+              />
+            ))}
             {/* Carousel Navigation Dots */}
             <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
               {images.map((_, index) => (

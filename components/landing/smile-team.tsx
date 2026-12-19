@@ -123,26 +123,6 @@ export function SmileTeam() {
                       <p className="text-smile-charcoal/70 text-sm leading-relaxed mb-4 line-clamp-3">
                         {member.short_description}
                       </p>
-                      
-                      {/* Contact Info */}
-                      <div className="flex justify-center gap-4 mb-4">
-                        {member.email && (
-                          <a
-                            href={`mailto:${member.email}`}
-                            className="text-smile-purple hover:text-smile-green transition-colors"
-                          >
-                            <Mail className="w-4 h-4" />
-                          </a>
-                        )}
-                        {member.phone && (
-                          <a
-                            href={`tel:${member.phone}`}
-                            className="text-smile-purple hover:text-smile-green transition-colors"
-                          >
-                            <Phone className="w-4 h-4" />
-                          </a>
-                        )}
-                      </div>
 
                       <button
                         onClick={() => setSelectedMember(member)}
@@ -195,21 +175,6 @@ export function SmileTeam() {
               <div className="text-smile-charcoal/80 leading-relaxed whitespace-pre-line">
                 {selectedMember.full_bio || selectedMember.short_description}
               </div>
-              {(selectedMember.email || selectedMember.phone) && (
-                <div className="pt-4 border-t">
-                  <h4 className="font-semibold text-smile-charcoal mb-2">Contact</h4>
-                  {selectedMember.email && (
-                    <p className="text-sm text-smile-charcoal/70">
-                      <span className="font-medium">Email:</span> {selectedMember.email}
-                    </p>
-                  )}
-                  {selectedMember.phone && (
-                    <p className="text-sm text-smile-charcoal/70">
-                      <span className="font-medium">Phone:</span> {selectedMember.phone}
-                    </p>
-                  )}
-                </div>
-              )}
             </div>
           </DialogContent>
         </Dialog>

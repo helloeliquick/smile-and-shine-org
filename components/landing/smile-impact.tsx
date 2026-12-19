@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { School, Users, MapPin, HandHeart } from 'lucide-react'
 
 export function SmileImpact() {
   const [impactData, setImpactData] = useState<any>(null)
   const [refreshKey, setRefreshKey] = useState(0)
+  const [isVisible, setIsVisible] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const fetchImpactData = async () => {
@@ -42,6 +44,68 @@ export function SmileImpact() {
     return () => clearInterval(interval)
   }, [])
 
+  // Intersection Observer to trigger animation when section is visible
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.3 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
+  // Animated counter hook
+  const useCountUp = (end: string, duration: number = 2000) => {
+    const [count, setCount] = useState(0)
+    const [isAnimating, setIsAnimating] = useState(false)
+
+    useEffect(() => {
+      if (!isVisible || isAnimating) return
+
+      // Extract number from string (e.g., "22+" → 22, "6000+" → 6000)
+      const numericValue = parseInt(end.replace(/[^0-9]/g, '')) || 0
+      const suffix = end.replace(/[0-9]/g, '') // Get the suffix (e.g., "+")
+
+      if (numericValue === 0) {
+        setCount(0)
+        return
+      }
+
+      setIsAnimating(true)
+      let startTime: number
+      let animationFrame: number
+
+      const animate = (currentTime: number) => {
+        if (!startTime) startTime = currentTime
+        const progress = Math.min((currentTime - startTime) / duration, 1)
+
+        // Easing function for smooth animation
+        const easeOutQuart = 1 - Math.pow(1 - progress, 4)
+        const currentCount = Math.floor(easeOutQuart * numericValue)
+
+        setCount(currentCount)
+
+        if (progress < 1) {
+          animationFrame = requestAnimationFrame(animate)
+        }
+      }
+
+      animationFrame = requestAnimationFrame(animate)
+
+      return () => cancelAnimationFrame(animationFrame)
+    }, [isVisible, end, duration, isAnimating])
+
+    return `${count}${end.replace(/[0-9]/g, '')}`
+  }
+
   const statistics = [
     { key: 'schools_visited', label: 'Schools Visited', icon: School, color: 'bg-blue-500' },
     { key: 'students_reached', label: 'Students Reached', icon: Users, color: 'bg-pink-500' },
@@ -50,7 +114,7 @@ export function SmileImpact() {
   ]
 
   return (
-    <section id="impact" className="py-20 bg-white">
+    <section id="impact" ref={sectionRef} className="py-20 bg-white">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -64,6 +128,7 @@ export function SmileImpact() {
           {statistics.map((stat) => {
             const IconComponent = stat.icon
             const value = impactData?.[stat.key] || '0'
+            const animatedValue = useCountUp(value, 2000)
             return (
               <div
                 key={stat.key}
@@ -73,7 +138,7 @@ export function SmileImpact() {
                   <IconComponent className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-4xl md:text-5xl font-bold text-white mb-2">
-                  {value}
+                  {animatedValue}
                 </h3>
                 <p className="text-white/90 font-medium">
                   {stat.label}

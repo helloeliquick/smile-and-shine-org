@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS public.constitution (
   title TEXT NOT NULL DEFAULT 'Constitution',
   content TEXT,
   pdf_url TEXT,
-  last_updated_by UUID REFERENCES auth.users(id),
+  last_updated_by UUID,
   last_updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS public.policies (
   pdf_url TEXT,
   is_active BOOLEAN DEFAULT true NOT NULL,
   display_order INTEGER DEFAULT 0 NOT NULL,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS public.agreements (
   end_date DATE,
   status TEXT DEFAULT 'active' CHECK (status IN ('active', 'expired', 'terminated')),
   notes TEXT,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
@@ -48,9 +48,9 @@ CREATE TABLE IF NOT EXISTS public.reports (
   report_type TEXT NOT NULL, -- activity, monthly, quarterly, annual, project
   content TEXT,
   pdf_url TEXT,
-  submitted_by UUID REFERENCES auth.users(id),
+  submitted_by UUID,
   status TEXT DEFAULT 'pending' CHECK (status IN ('pending', 'reviewed', 'approved', 'rejected')),
-  reviewed_by UUID REFERENCES auth.users(id),
+  reviewed_by UUID,
   reviewed_at TIMESTAMP WITH TIME ZONE,
   review_notes TEXT,
   report_date DATE NOT NULL,
@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS public.meeting_minutes (
   attendees TEXT[], -- Array of attendee names
   content TEXT,
   pdf_url TEXT,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );

@@ -8,10 +8,13 @@ import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { createClient } from '@supabase/supabase-js'
 import { toast } from 'sonner'
-import { Handshake } from 'lucide-react'
+import { Handshake, Upload, X } from 'lucide-react'
+import { uploadImage } from '@/lib/upload'
 
 export default function PartnerPage() {
   const [loading, setLoading] = useState(false)
+  const [logoUrl, setLogoUrl] = useState('')
+  const [uploading, setUploading] = useState(false)
   const [formData, setFormData] = useState({
     organizationName: '',
     contactPerson: '',
@@ -21,6 +24,19 @@ export default function PartnerPage() {
     partnershipType: '',
     description: ''
   })
+
+  const handleLogoUpload = async (file: File) => {
+    setUploading(true)
+    try {
+      const url = await uploadImage(file)
+      setLogoUrl(url)
+      toast.success('Logo uploaded successfully')
+    } catch (error) {
+      toast.error('Failed to upload logo')
+    } finally {
+      setUploading(false)
+    }
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -42,6 +58,7 @@ export default function PartnerPage() {
           organization_type: formData.organizationType,
           partnership_type: formData.partnershipType,
           description: formData.description,
+          logo_url: logoUrl,
           status: 'Pending',
           submitted_at: new Date().toISOString()
         })
@@ -58,6 +75,7 @@ export default function PartnerPage() {
         partnershipType: '',
         description: ''
       })
+      setLogoUrl('')
     } catch (error) {
       toast.error('Failed to submit application. Please try again.')
     } finally {
@@ -99,6 +117,34 @@ export default function PartnerPage() {
                     required
                     placeholder="Your Organization"
                   />
+                </div>
+
+                <div>
+                  <Label htmlFor="logo">Organization Logo</Label>
+                  <div className="mt-2">
+                    <Input
+                      id="logo"
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0]
+                        if (file) handleLogoUpload(file)
+                      }}
+                      disabled={uploading}
+                    />
+                    {logoUrl && (
+                      <div className="mt-3 flex items-center gap-3">
+                        <img src={logoUrl} alt="Logo" className="h-16 w-auto object-contain" />
+                        <button
+                          type="button"
+                          onClick={() => setLogoUrl('')}
+                          className="text-red-500 hover:text-red-600"
+                        >
+                          <X className="w-5 h-5" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

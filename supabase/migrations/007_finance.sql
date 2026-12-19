@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS public.income_records (
   date DATE NOT NULL,
   description TEXT,
   category TEXT, -- donation, grant, fundraising, other
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
 
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS public.expenditure_records (
   date DATE NOT NULL,
   category TEXT, -- program, administrative, operations, other
   project_id UUID,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
 
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS public.project_budgets (
   remaining_amount DECIMAL(15, 2) GENERATED ALWAYS AS (total_budget - spent_amount) STORED,
   fiscal_year INTEGER NOT NULL,
   status TEXT DEFAULT 'active' CHECK (status IN ('active', 'completed', 'cancelled')),
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS public.financial_reports (
   period_end DATE NOT NULL,
   pdf_url TEXT,
   summary TEXT,
-  prepared_by UUID REFERENCES auth.users(id),
+  prepared_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
 
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS public.donor_records (
   first_donation_date DATE,
   last_donation_date DATE,
   notes TEXT,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
