@@ -2,9 +2,6 @@
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
-  "build": {
-    "maxDuration": 600
-  },
   "headers": [
     {
       "source": "/(.*)",
