@@ -272,6 +272,16 @@ export default function SuperAdminDashboard() {
                                 window.location.href = '/smile-dashboard/super-admin/publications-management'
                               } else if (item.id === 'news-management') {
                                 window.location.href = '/smile-dashboard/super-admin/news-management'
+                              } else if (item.id === 'constitution') {
+                                window.location.href = '/smile-dashboard/super-admin/constitution'
+                              } else if (item.id === 'policies') {
+                                window.location.href = '/smile-dashboard/super-admin/policies'
+                              } else if (item.id === 'agreements') {
+                                window.location.href = '/smile-dashboard/super-admin/agreements'
+                              } else if (item.id === 'reports-archive') {
+                                window.location.href = '/smile-dashboard/super-admin/reports-archive'
+                              } else if (item.id === 'meeting-minutes') {
+                                window.location.href = '/smile-dashboard/super-admin/meeting-minutes'
                               } else {
                                 setActiveSection(item.id)
                               }
