@@ -282,6 +282,34 @@ export default function SuperAdminDashboard() {
                                 window.location.href = '/smile-dashboard/super-admin/reports-archive'
                               } else if (item.id === 'meeting-minutes') {
                                 window.location.href = '/smile-dashboard/super-admin/meeting-minutes'
+                              } else if (item.id === 'homepage-content') {
+                                window.location.href = '/smile-dashboard/super-admin/homepage-content'
+                              } else if (item.id === 'about-us') {
+                                window.location.href = '/smile-dashboard/super-admin/about-us'
+                              } else if (item.id === 'media-gallery') {
+                                window.location.href = '/smile-dashboard/super-admin/media-gallery'
+                              } else if (item.id === 'resources') {
+                                window.location.href = '/smile-dashboard/super-admin/resources'
+                              } else if (item.id === 'partners') {
+                                window.location.href = '/smile-dashboard/super-admin/partners'
+                              } else if (item.id === 'income-records') {
+                                window.location.href = '/smile-dashboard/super-admin/income-records'
+                              } else if (item.id === 'expenditure-records') {
+                                window.location.href = '/smile-dashboard/super-admin/expenditure-records'
+                              } else if (item.id === 'project-budgets') {
+                                window.location.href = '/smile-dashboard/super-admin/project-budgets'
+                              } else if (item.id === 'financial-reports') {
+                                window.location.href = '/smile-dashboard/super-admin/financial-reports'
+                              } else if (item.id === 'donor-records') {
+                                window.location.href = '/smile-dashboard/super-admin/donor-records'
+                              } else if (item.id === 'school-records') {
+                                window.location.href = '/smile-dashboard/super-admin/school-records'
+                              } else if (item.id === 'community-records') {
+                                window.location.href = '/smile-dashboard/super-admin/community-records'
+                              } else if (item.id === 'field-visits') {
+                                window.location.href = '/smile-dashboard/super-admin/field-visits'
+                              } else if (item.id === 'volunteer-assignments') {
+                                window.location.href = '/smile-dashboard/super-admin/volunteer-assignments'
                               } else {
                                 setActiveSection(item.id)
                               }

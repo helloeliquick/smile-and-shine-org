@@ -1,0 +1,523 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { createClient } from '@supabase/supabase-js'
+import { toast } from 'sonner'
+import { Plus, Trash2, RefreshCw, Upload, X, Image as ImageIcon, Youtube, FileText, Calendar } from 'lucide-react'
+import { uploadImage, deleteImage } from '@/lib/upload'
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+)
+
+export default function MediaGallery() {
+  const [loading, setLoading] = useState(true)
+  const [photos, setPhotos] = useState<any[]>([])
+  const [videos, setVideos] = useState<any[]>([])
+  const [news, setNews] = useState<any[]>([])
+  const [events, setEvents] = useState<any[]>([])
+  const [stories, setStories] = useState<any[]>([])
+
+  const [newPhoto, setNewPhoto] = useState({ title: '', image_url: '' })
+  const [newVideo, setNewVideo] = useState({ title: '', youtube_url: '', description: '' })
+  const [newNews, setNewNews] = useState({ title: '', content: '', image_url: '', date: '' })
+  const [newEvent, setNewEvent] = useState({ title: '', date: '', location: '', description: '', image_url: '' })
+  const [newStory, setNewStory] = useState({ title: '', youtube_url: '', description: '', date: '' })
+
+  useEffect(() => {
+    fetchAllMedia()
+  }, [])
+
+  const fetchAllMedia = async () => {
+    setLoading(true)
+    try {
+      const [photosData, videosData, newsData, eventsData, storiesData] = await Promise.all([
+        supabase.from('media_photos').select('*').order('created_at', { ascending: false }),
+        supabase.from('media_videos').select('*').order('created_at', { ascending: false }),
+        supabase.from('media_news').select('*').order('date', { ascending: false }),
+        supabase.from('media_events').select('*').order('date', { ascending: false }),
+        supabase.from('media_stories').select('*').order('date', { ascending: false }),
+      ])
+
+      if (photosData.data) setPhotos(photosData.data)
+      if (videosData.data) setVideos(videosData.data)
+      if (newsData.data) setNews(newsData.data)
+      if (eventsData.data) setEvents(eventsData.data)
+      if (storiesData.data) setStories(storiesData.data)
+    } catch (error) {
+      console.error('Error fetching media:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const addPhoto = async () => {
+    if (!newPhoto.title || !newPhoto.image_url) {
+      toast.error('Title and image are required')
+      return
+    }
+    try {
+      const { error } = await supabase.from('media_photos').insert(newPhoto)
+      if (error) throw error
+      toast.success('Photo added')
+      setNewPhoto({ title: '', image_url: '' })
+      fetchAllMedia()
+    } catch (error) {
+      toast.error('Failed to add photo')
+    }
+  }
+
+  const addVideo = async () => {
+    if (!newVideo.title || !newVideo.youtube_url) {
+      toast.error('Title and YouTube URL are required')
+      return
+    }
+    try {
+      const { error } = await supabase.from('media_videos').insert(newVideo)
+      if (error) throw error
+      toast.success('Video added')
+      setNewVideo({ title: '', youtube_url: '', description: '' })
+      fetchAllMedia()
+    } catch (error) {
+      toast.error('Failed to add video')
+    }
+  }
+
+  const addNews = async () => {
+    if (!newNews.title || !newNews.date) {
+      toast.error('Title and date are required')
+      return
+    }
+    try {
+      const { error } = await supabase.from('media_news').insert(newNews)
+      if (error) throw error
+      toast.success('News added')
+      setNewNews({ title: '', content: '', image_url: '', date: '' })
+      fetchAllMedia()
+    } catch (error) {
+      toast.error('Failed to add news')
+    }
+  }
+
+  const addEvent = async () => {
+    if (!newEvent.title || !newEvent.date) {
+      toast.error('Title and date are required')
+      return
+    }
+    try {
+      const { error } = await supabase.from('media_events').insert(newEvent)
+      if (error) throw error
+      toast.success('Event added')
+      setNewEvent({ title: '', date: '', location: '', description: '', image_url: '' })
+      fetchAllMedia()
+    } catch (error) {
+      toast.error('Failed to add event')
+    }
+  }
+
+  const addStory = async () => {
+    if (!newStory.title || !newStory.youtube_url) {
+      toast.error('Title and YouTube URL are required')
+      return
+    }
+    try {
+      const { error } = await supabase.from('media_stories').insert(newStory)
+      if (error) throw error
+      toast.success('Story added')
+      setNewStory({ title: '', youtube_url: '', description: '', date: '' })
+      fetchAllMedia()
+    } catch (error) {
+      toast.error('Failed to add story')
+    }
+  }
+
+  const deleteItem = async (table: string, id: string) => {
+    try {
+      const { error } = await supabase.from(table).delete().eq('id', id)
+      if (error) throw error
+      toast.success('Item deleted')
+      fetchAllMedia()
+    } catch (error) {
+      toast.error('Failed to delete item')
+    }
+  }
+
+  const handleImageUpload = async (file: File, type: 'photo' | 'news' | 'event') => {
+    try {
+      const url = await uploadImage(file)
+      if (type === 'photo') setNewPhoto({ ...newPhoto, image_url: url })
+      else if (type === 'news') setNewNews({ ...newNews, image_url: url })
+      else if (type === 'event') setNewEvent({ ...newEvent, image_url: url })
+      toast.success('Image uploaded successfully')
+    } catch (error) {
+      toast.error('Failed to upload image')
+    }
+  }
+
+  if (loading) {
+    return <div className="flex items-center justify-center h-64">Loading...</div>
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold">Media Gallery</h2>
+          <p className="text-smile-charcoal/60">Manage photos, videos, news, events, and stories</p>
+        </div>
+        <Button onClick={fetchAllMedia} variant="outline" size="sm">
+          <RefreshCw className="w-4 h-4 mr-2" />
+          Refresh
+        </Button>
+      </div>
+
+      <Tabs defaultValue="photos" className="w-full">
+        <TabsList className="grid w-full grid-cols-5">
+          <TabsTrigger value="photos">Photos</TabsTrigger>
+          <TabsTrigger value="videos">Videos</TabsTrigger>
+          <TabsTrigger value="news">News</TabsTrigger>
+          <TabsTrigger value="events">Events</TabsTrigger>
+          <TabsTrigger value="stories">Stories</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="photos">
+          <Card>
+            <CardHeader>
+              <CardTitle>Photo Gallery</CardTitle>
+              <CardDescription>Upload and manage photos</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="md:col-span-2">
+                  <Label>Title</Label>
+                  <Input
+                    value={newPhoto.title}
+                    onChange={(e) => setNewPhoto({ ...newPhoto, title: e.target.value })}
+                    placeholder="Photo title"
+                  />
+                </div>
+                <div>
+                  <Label>Image</Label>
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0]
+                      if (file) handleImageUpload(file, 'photo')
+                    }}
+                  />
+                </div>
+                <div className="md:col-span-3">
+                  <Button onClick={addPhoto} className="w-full">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Photo
+                  </Button>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                {photos.map((photo) => (
+                  <div key={photo.id} className="relative group">
+                    <img src={photo.image_url} alt={photo.title} className="w-full h-32 object-cover rounded-lg" />
+                    <button
+                      onClick={() => deleteItem('media_photos', photo.id)}
+                      className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                    <p className="text-sm mt-1 truncate">{photo.title}</p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="videos">
+          <Card>
+            <CardHeader>
+              <CardTitle>Video Gallery</CardTitle>
+              <CardDescription>Add YouTube videos</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label>Title</Label>
+                  <Input
+                    value={newVideo.title}
+                    onChange={(e) => setNewVideo({ ...newVideo, title: e.target.value })}
+                    placeholder="Video title"
+                  />
+                </div>
+                <div>
+                  <Label>YouTube URL</Label>
+                  <Input
+                    value={newVideo.youtube_url}
+                    onChange={(e) => setNewVideo({ ...newVideo, youtube_url: e.target.value })}
+                    placeholder="https://youtube.com/watch?v=..."
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Label>Description</Label>
+                  <Textarea
+                    value={newVideo.description}
+                    onChange={(e) => setNewVideo({ ...newVideo, description: e.target.value })}
+                    rows={2}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Button onClick={addVideo} className="w-full">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Video
+                  </Button>
+                </div>
+              </div>
+              <Table>
+                <TableBody>
+                  {videos.map((video) => (
+                    <TableRow key={video.id}>
+                      <TableCell className="font-medium">{video.title}</TableCell>
+                      <TableCell>
+                        <a href={video.youtube_url} target="_blank" rel="noopener noreferrer" className="text-smile-purple hover:underline flex items-center gap-1">
+                          <Youtube className="w-4 h-4" />
+                          Watch
+                        </a>
+                      </TableCell>
+                      <TableCell>
+                        <Button variant="destructive" size="sm" onClick={() => deleteItem('media_videos', video.id)}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="news">
+          <Card>
+            <CardHeader>
+              <CardTitle>News & Updates</CardTitle>
+              <CardDescription>Manage news articles</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label>Title</Label>
+                  <Input
+                    value={newNews.title}
+                    onChange={(e) => setNewNews({ ...newNews, title: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Date</Label>
+                  <Input
+                    type="date"
+                    value={newNews.date}
+                    onChange={(e) => setNewNews({ ...newNews, date: e.target.value })}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Label>Content</Label>
+                  <Textarea
+                    value={newNews.content}
+                    onChange={(e) => setNewNews({ ...newNews, content: e.target.value })}
+                    rows={3}
+                  />
+                </div>
+                <div>
+                  <Label>Image</Label>
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0]
+                      if (file) handleImageUpload(file, 'news')
+                    }}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Button onClick={addNews} className="w-full">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add News
+                  </Button>
+                </div>
+              </div>
+              <Table>
+                <TableBody>
+                  {news.map((item) => (
+                    <TableRow key={item.id}>
+                      <TableCell className="font-medium">{item.title}</TableCell>
+                      <TableCell>{item.date}</TableCell>
+                      <TableCell>
+                        <Button variant="destructive" size="sm" onClick={() => deleteItem('media_news', item.id)}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="events">
+          <Card>
+            <CardHeader>
+              <CardTitle>Events</CardTitle>
+              <CardDescription>Manage organization events</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label>Title</Label>
+                  <Input
+                    value={newEvent.title}
+                    onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Date</Label>
+                  <Input
+                    type="date"
+                    value={newEvent.date}
+                    onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Location</Label>
+                  <Input
+                    value={newEvent.location}
+                    onChange={(e) => setNewEvent({ ...newEvent, location: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Image</Label>
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0]
+                      if (file) handleImageUpload(file, 'event')
+                    }}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Label>Description</Label>
+                  <Textarea
+                    value={newEvent.description}
+                    onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
+                    rows={2}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Button onClick={addEvent} className="w-full">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Event
+                  </Button>
+                </div>
+              </div>
+              <Table>
+                <TableBody>
+                  {events.map((event) => (
+                    <TableRow key={event.id}>
+                      <TableCell className="font-medium">{event.title}</TableCell>
+                      <TableCell>{event.date}</TableCell>
+                      <TableCell>{event.location}</TableCell>
+                      <TableCell>
+                        <Button variant="destructive" size="sm" onClick={() => deleteItem('media_events', event.id)}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="stories">
+          <Card>
+            <CardHeader>
+              <CardTitle>Stories from Communities</CardTitle>
+              <CardDescription>Add community stories with YouTube videos</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label>Title</Label>
+                  <Input
+                    value={newStory.title}
+                    onChange={(e) => setNewStory({ ...newStory, title: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>YouTube URL</Label>
+                  <Input
+                    value={newStory.youtube_url}
+                    onChange={(e) => setNewStory({ ...newStory, youtube_url: e.target.value })}
+                    placeholder="https://youtube.com/watch?v=..."
+                  />
+                </div>
+                <div>
+                  <Label>Date</Label>
+                  <Input
+                    type="date"
+                    value={newStory.date}
+                    onChange={(e) => setNewStory({ ...newStory, date: e.target.value })}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Label>Description</Label>
+                  <Textarea
+                    value={newStory.description}
+                    onChange={(e) => setNewStory({ ...newStory, description: e.target.value })}
+                    rows={2}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Button onClick={addStory} className="w-full">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Story
+                  </Button>
+                </div>
+              </div>
+              <Table>
+                <TableBody>
+                  {stories.map((story) => (
+                    <TableRow key={story.id}>
+                      <TableCell className="font-medium">{story.title}</TableCell>
+                      <TableCell>{story.date}</TableCell>
+                      <TableCell>
+                        <a href={story.youtube_url} target="_blank" rel="noopener noreferrer" className="text-smile-purple hover:underline flex items-center gap-1">
+                          <Youtube className="w-4 h-4" />
+                          Watch
+                        </a>
+                      </TableCell>
+                      <TableCell>
+                        <Button variant="destructive" size="sm" onClick={() => deleteItem('media_stories', story.id)}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  )
+}

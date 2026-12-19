@@ -119,3 +119,89 @@ CREATE POLICY "Super Admin full access for meeting_minutes" ON public.meeting_mi
 INSERT INTO public.constitution (title, content)
 VALUES ('Constitution', '')
 ON CONFLICT DO NOTHING;
+
+-- Media Gallery Tables
+CREATE TABLE IF NOT EXISTS public.media_photos (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  image_url TEXT NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.media_videos (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  youtube_url TEXT NOT NULL,
+  description TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.media_news (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  content TEXT,
+  image_url TEXT,
+  date DATE NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.media_events (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  date DATE NOT NULL,
+  location TEXT,
+  description TEXT,
+  image_url TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.media_stories (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  youtube_url TEXT NOT NULL,
+  description TEXT,
+  date DATE NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
+);
+
+-- Enable RLS for media tables
+ALTER TABLE public.media_photos ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.media_videos ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.media_news ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.media_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.media_stories ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies for media (Super Admin only)
+CREATE POLICY "Super Admin full access for media_photos" ON public.media_photos FOR ALL USING (
+  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin')
+);
+CREATE POLICY "Super Admin full access for media_videos" ON public.media_videos FOR ALL USING (
+  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin')
+);
+CREATE POLICY "Super Admin full access for media_news" ON public.media_news FOR ALL USING (
+  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin')
+);
+CREATE POLICY "Super Admin full access for media_events" ON public.media_events FOR ALL USING (
+  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin')
+);
+CREATE POLICY "Super Admin full access for media_stories" ON public.media_stories FOR ALL USING (
+  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin')
+);
+
+-- Resources Table
+CREATE TABLE IF NOT EXISTS public.resources (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  type TEXT NOT NULL,
+  category TEXT,
+  description TEXT,
+  pdf_url TEXT,
+  year INTEGER,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
+);
+
+ALTER TABLE public.resources ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Super Admin full access for resources" ON public.resources FOR ALL USING (
+  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin')
+);
