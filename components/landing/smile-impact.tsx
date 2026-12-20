@@ -124,7 +124,6 @@ export function SmileImpact() {
                               stat.key === 'volunteers_engaged' ? '500+' :
                               stat.key === 'counties_reached' ? '3' : '0'
             const value = impactData?.[stat.key] || defaultValue
-            const animatedValue = useCountUp(value, 2000)
             return (
               <div
                 key={stat.key}
@@ -134,7 +133,7 @@ export function SmileImpact() {
                   <IconComponent className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-4xl md:text-5xl font-bold text-white mb-2">
-                  {animatedValue}
+                  {value}
                 </h3>
                 <p className="text-white/90 font-medium">
                   {stat.label}
