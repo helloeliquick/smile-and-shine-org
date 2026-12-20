@@ -56,7 +56,7 @@ export function SmileHero() {
     background_images: []
   }
 
-  const images = heroImages.length > 0 ? heroImages : []
+  const images = heroImages.length > 0 ? heroImages : ['https://images.unsplash.com/photo-1488521787991-ed7b61990424?w=1920', 'https://images.unsplash.com/photo-1532629345422-7515f3d16bb5?w=1920', 'https://images.unsplash.com/photo-1509098263647-6e33440f37e2?w=1920', 'https://images.unsplash.com/photo-1497486751825-1233626480d4?w=1920']
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-[64px] overflow-hidden">
