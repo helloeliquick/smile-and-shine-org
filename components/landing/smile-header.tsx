@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Menu, X, ChevronDown, Facebook, Instagram, Linkedin, Youtube, Phone, Mail } from 'lucide-react'
 import { createClient } from '@supabase/supabase-js'
 
@@ -12,13 +12,17 @@ export function SmileHeader() {
   const [headerContent, setHeaderContent] = useState<any>(null)
   const [loading, setLoading] = useState(true)
 
+  // Create Supabase client once
+  const supabase = useMemo(() => {
+    return createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    )
+  }, [])
+
   useEffect(() => {
     const fetchHeaderContent = async () => {
       try {
-        const supabase = createClient(
-          process.env.NEXT_PUBLIC_SUPABASE_URL!,
-          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-        )
         const { data } = await supabase
           .from('landing_page_settings')
           .select('content')
@@ -38,7 +42,7 @@ export function SmileHeader() {
     }
 
     fetchHeaderContent()
-  }, [])
+  }, [supabase])
 
   const navItems = [
     { label: 'Home', href: '#home' },
@@ -136,13 +140,13 @@ export function SmileHeader() {
               <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="Facebook">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="hover:text-smile-yellow transition-colors aria-label="Instagram">
+              <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="Instagram">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="hover:text-smile-yellow transition-colors aria-label="LinkedIn">
+              <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="LinkedIn">
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="hover:text-smile-yellow transition-colors aria-label="YouTube">
+              <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="YouTube">
                 <Youtube className="w-4 h-4" />
               </a>
             </div>
