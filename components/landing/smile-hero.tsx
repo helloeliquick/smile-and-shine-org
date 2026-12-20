@@ -9,7 +9,6 @@ export function SmileHero() {
   const [heroImages, setHeroImages] = useState<string[]>([])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [heroContent, setHeroContent] = useState<any>(null)
-  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
     // Fetch hero content from database
@@ -38,14 +37,6 @@ export function SmileHero() {
     }
 
     fetchHeroContent()
-  }, [refreshKey])
-
-  // Auto-refresh every 5 seconds to pick up new uploads
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRefreshKey(prev => prev + 1)
-    }, 5000)
-    return () => clearInterval(interval)
   }, [])
 
   useEffect(() => {
@@ -56,16 +47,16 @@ export function SmileHero() {
   }, [heroImages.length])
 
   const content = heroContent || {
-    badge: { text: '', visible: false },
-    headline: '',
-    subheadline: '',
-    primary_cta: { label: '', link: '', visible: false },
-    secondary_cta: { label: '', link: '', visible: false },
-    tagline: '',
+    badge: { text: 'Making a Difference', visible: true },
+    headline: 'Empowering Communities. Advancing Dignity. Building a Brighter Future.',
+    subheadline: 'Join us in our mission to create positive change in West Pokot County, Kenya',
+    primary_cta: { label: 'Donate Now', link: '/donate', visible: true },
+    secondary_cta: { label: 'Get Involved', link: '/volunteer', visible: true },
+    tagline: 'Empowering Communities. Advancing Dignity. Building a Brighter Future.',
     background_images: []
   }
 
-  const images = heroImages.length > 0 ? heroImages : content.background_images
+  const images = heroImages.length > 0 ? heroImages : []
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-[64px] overflow-hidden">
@@ -104,11 +95,11 @@ export function SmileHero() {
             </div>
           </>
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-smile-purple to-smile-green flex items-center justify-center">
+          <div className="w-full h-full bg-gradient-to-br from-smile-purple via-smile-green to-smile-yellow flex items-center justify-center">
             <div className="text-center text-white">
-              <div className="text-8xl mb-4">🖼️</div>
-              <p className="text-lg font-medium">Add 4 hero images via Super Admin Dashboard</p>
-              <p className="text-sm mt-2 opacity-80">Go to Landing Page Settings → Hero tab</p>
+              <div className="text-8xl mb-4">🌍</div>
+              <p className="text-lg font-medium">Smile & Shine Foundation</p>
+              <p className="text-sm mt-2 opacity-80">Empowering Communities in West Pokot County</p>
             </div>
           </div>
         )}

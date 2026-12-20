@@ -10,7 +10,7 @@ export function SmileHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [headerContent, setHeaderContent] = useState<any>(null)
-  const [refreshKey, setRefreshKey] = useState(0)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const fetchHeaderContent = async () => {
@@ -32,18 +32,12 @@ export function SmileHeader() {
         }
       } catch (error) {
         console.error('Error fetching header content:', error)
+      } finally {
+        setLoading(false)
       }
     }
 
     fetchHeaderContent()
-  }, [refreshKey])
-
-  // Auto-refresh every 5 seconds to pick up new uploads
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRefreshKey(prev => prev + 1)
-    }, 5000)
-    return () => clearInterval(interval)
   }, [])
 
   const navItems = [
@@ -178,8 +172,8 @@ export function SmileHeader() {
                     }}
                   />
                 ) : (
-                  <div className="h-16 w-32 flex items-center justify-center text-smile-charcoal/40 text-sm">
-                    Logo
+                  <div className="h-16 w-32 flex items-center justify-center">
+                    <span className="text-xl font-bold text-smile-purple">SMILE & SHINE</span>
                   </div>
                 )}
               </Link>

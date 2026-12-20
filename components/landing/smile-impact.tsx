@@ -6,7 +6,6 @@ import { School, Users, MapPin, HandHeart } from 'lucide-react'
 
 export function SmileImpact() {
   const [impactData, setImpactData] = useState<any>(null)
-  const [refreshKey, setRefreshKey] = useState(0)
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
 
@@ -34,14 +33,6 @@ export function SmileImpact() {
       }
     }
     fetchImpactData()
-  }, [refreshKey])
-
-  // Auto-refresh every 5 seconds to pick up new uploads
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRefreshKey(prev => prev + 1)
-    }, 5000)
-    return () => clearInterval(interval)
   }, [])
 
   // Intersection Observer to trigger animation when section is visible
@@ -103,7 +94,7 @@ export function SmileImpact() {
       return () => cancelAnimationFrame(animationFrame)
     }, [isVisible, end, duration, isAnimating])
 
-    return `${count}${end.replace(/[0-9]/g, '')}`
+    return `${count}${suffix}`
   }
 
   const statistics = [
@@ -127,7 +118,11 @@ export function SmileImpact() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
           {statistics.map((stat) => {
             const IconComponent = stat.icon
-            const value = impactData?.[stat.key] || '0'
+            const defaultValue = stat.key === 'schools_visited' ? '24+' :
+                              stat.key === 'students_reached' ? '5,000+' :
+                              stat.key === 'volunteers_engaged' ? '500+' :
+                              stat.key === 'counties_reached' ? '3' : '0'
+            const value = impactData?.[stat.key] || defaultValue
             const animatedValue = useCountUp(value, 2000)
             return (
               <div
