@@ -1,106 +1,116 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { useSmileAuth } from '@/contexts/SmileAuthContext'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { createClient } from '@supabase/supabase-js'
 import { toast } from 'sonner'
+import { useRouter } from 'next/navigation'
 
 export default function SmileLoginPage() {
-  const router = useRouter()
-  const { login } = useSmileAuth()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [formData, setFormData] = useState({
+    email: '',
+    password: ''
+  })
+  const router = useRouter()
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
 
     try {
-      const result = await login(email, password)
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+      )
 
-      if (result.success) {
-        toast.success('Login successful!')
-        // Redirect to dashboard redirect page which will handle role-based routing
-        router.push('/smile-dashboard')
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: formData.email,
+        password: formData.password
+      })
+
+      if (error) throw error
+
+      toast.success('Login successful!')
+      
+      // Check user role and redirect accordingly
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', data.user.id)
+        .single()
+
+      if (profile?.role === 'super_admin') {
+        router.push('/smile-dashboard/super-admin')
+      } else if (profile?.role === 'staff') {
+        router.push('/smile-dashboard/staff')
+      } else if (profile?.role === 'member') {
+        router.push('/smile-dashboard/member')
       } else {
-        toast.error(result.error?.message || 'Login failed')
+        router.push('/smile-dashboard')
       }
-    } catch (error) {
-      toast.error('An unexpected error occurred')
+    } catch (error: any) {
+      console.error('Login error:', error)
+      toast.error(error.message || 'Login failed. Please check your credentials.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-smile-lavender py-12 px-4">
+    <div className="min-h-screen bg-smile-lavender flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1 text-center">
-          <div className="mb-4">
-            <span className="block font-bold text-3xl">
-              <span className="text-smile-purple">SMILE</span>
-              <span className="text-smile-green"> & </span>
-              <span className="text-smile-yellow">SHINE</span>
-            </span>
-            <span className="block text-smile-charcoal text-sm">Foundation</span>
-          </div>
-          <CardTitle className="text-2xl font-bold">Sign In</CardTitle>
+        <CardHeader>
+          <CardTitle>Smile & Shine Foundation</CardTitle>
           <CardDescription>
-            Enter your credentials to access your dashboard
+            Login to access the dashboard
           </CardDescription>
         </CardHeader>
-        <form onSubmit={handleSubmit}>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
+        <CardContent>
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="your@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 required
+                placeholder="admin@smileandshinefoundation.org"
               />
             </div>
-            <div className="space-y-2">
+            <div>
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 required
+                placeholder="•••••••••"
               />
             </div>
-            <div className="flex items-center justify-between text-sm">
-              <Link href="/forgot-password" className="text-smile-purple hover:underline">
-                Forgot password?
-              </Link>
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-col space-y-4">
             <Button
               type="submit"
-              className="w-full bg-smile-purple hover:bg-smile-green"
               disabled={loading}
+              className="w-full bg-smile-purple hover:bg-smile-green text-white"
             >
-              {loading ? 'Signing in...' : 'Sign In'}
+              {loading ? 'Logging in...' : 'Login'}
             </Button>
-            <div className="text-center text-sm text-smile-charcoal/60">
-              Don't have an account?{' '}
-              <Link href="/smile-signup" className="text-smile-purple hover:underline font-medium">
-                Sign up
-              </Link>
+            <div className="text-center text-sm space-y-2">
+              <a href="/forgot-password" className="text-smile-purple hover:underline">
+                Forgot password?
+              </a>
+              <br />
+              <a href="/setup" className="text-smile-purple hover:underline">
+                First time? Create super admin account
+              </a>
             </div>
-          </CardFooter>
-        </form>
+          </form>
+        </CardContent>
       </Card>
     </div>
   )

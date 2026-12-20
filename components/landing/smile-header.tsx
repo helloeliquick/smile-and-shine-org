@@ -118,17 +118,17 @@ export function SmileHeader() {
       {headerContent?.top_bar?.show_top_bar !== false && (
         <div className="fixed top-0 left-0 right-0 bg-smile-purple text-white py-2 px-4 z-50">
           <div className="container mx-auto flex flex-col md:flex-row items-center justify-between text-sm">
-            <div className="flex items-center space-x-4 mb-2 md:mb-0">
-              {headerContent?.top_bar?.phone && (
-                <a href={`tel:${headerContent.top_bar.phone}`} className="flex items-center hover:text-smile-yellow transition-colors">
-                  <Phone className="w-4 h-4 mr-2" />
-                  {headerContent.top_bar.phone}
-                </a>
-              )}
+            <div className="flex items-center space-x-4 mb-2 md:mb-0 overflow-x-auto">
               {headerContent?.top_bar?.email && (
-                <a href={`mailto:${headerContent.top_bar.email}`} className="flex items-center hover:text-smile-yellow transition-colors">
+                <a href={`mailto:${headerContent.top_bar.email}`} className="flex items-center hover:text-smile-yellow transition-colors whitespace-nowrap">
                   <Mail className="w-4 h-4 mr-2" />
                   {headerContent.top_bar.email}
+                </a>
+              )}
+              {headerContent?.top_bar?.phone && (
+                <a href={`tel:${headerContent.top_bar.phone}`} className="flex items-center hover:text-smile-yellow transition-colors whitespace-nowrap">
+                  <Phone className="w-4 h-4 mr-2" />
+                  {headerContent.top_bar.phone}
                 </a>
               )}
             </div>
@@ -136,13 +136,13 @@ export function SmileHeader() {
               <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="Facebook">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="Instagram">
+              <a href="#" className="hover:text-smile-yellow transition-colors aria-label="Instagram">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="LinkedIn">
+              <a href="#" className="hover:text-smile-yellow transition-colors aria-label="LinkedIn">
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="hover:text-smile-yellow transition-colors" aria-label="YouTube">
+              <a href="#" className="hover:text-smile-yellow transition-colors aria-label="YouTube">
                 <Youtube className="w-4 h-4" />
               </a>
             </div>
