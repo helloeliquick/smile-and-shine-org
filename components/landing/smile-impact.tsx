@@ -63,7 +63,6 @@ export function SmileImpact() {
 
       // Extract number from string (e.g., "22+" → 22, "6000+" → 6000)
       const numericValue = parseInt(end.replace(/[^0-9]/g, '')) || 0
-      const suffix = end.replace(/[0-9]/g, '') // Get the suffix (e.g., "+")
 
       if (numericValue === 0) {
         setCount(0)
@@ -94,6 +93,8 @@ export function SmileImpact() {
       return () => cancelAnimationFrame(animationFrame)
     }, [isVisible, end, duration, isAnimating])
 
+    // Extract suffix outside useEffect
+    const suffix = end.replace(/[0-9]/g, '')
     return `${count}${suffix}`
   }
 
