@@ -55,8 +55,8 @@ export default function ContactPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-smile-charcoal/70 mb-2">Main line:</p>
-                <a href="tel:+254700000000" className="text-smile-green hover:underline">
-                  +254 700 000 000
+                <a href="tel:+254794573655" className="text-smile-green hover:underline">
+                  +254 794 573 655
                 </a>
               </CardContent>
             </Card>
@@ -70,13 +70,13 @@ export default function ContactPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-smile-charcoal/70 mb-2">Chat with us on WhatsApp:</p>
-                <a 
-                  href="https://wa.me/254700000000" 
+                <a
+                  href="https://wa.me/254794573655"
                   className="text-smile-green hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  +254 700 000 000
+                  +254 794 573 655
                 </a>
               </CardContent>
             </Card>

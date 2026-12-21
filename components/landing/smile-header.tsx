@@ -96,9 +96,8 @@ export function SmileHeader() {
       label: 'Get Involved',
       dropdown: [
         { label: 'Volunteer With Us', href: '/volunteer' },
-        { label: 'Become a Member', href: '#membership' },
+        { label: 'Become a Member', href: '/member' },
         { label: 'Partner With Us', href: '/partner' },
-        { label: 'Support Our Work', href: '#support' },
         { label: 'Donate', href: '/donate' },
       ],
     },
