@@ -75,11 +75,11 @@ export function SmileHeader() {
     {
       label: 'Media',
       dropdown: [
-        { label: 'Photo Gallery', href: '#gallery' },
-        { label: 'Videos', href: '#videos' },
+        { label: 'Photo Gallery', href: '/gallery' },
+        { label: 'Videos', href: '/videos' },
         { label: 'News and Updates', href: '/news' },
         { label: 'Events', href: '/events' },
-        { label: 'Stories from the Community', href: '#stories' },
+        { label: 'Stories from the Community', href: '/stories' },
       ],
     },
     {
