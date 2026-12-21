@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { createClient } from '@supabase/supabase-js'
 import { toast } from 'sonner'
 import { Plus, Trash2, RefreshCw, Upload, X, Image as ImageIcon, Youtube, FileText, Calendar } from 'lucide-react'
@@ -26,11 +27,11 @@ export default function MediaGallery() {
   const [events, setEvents] = useState<any[]>([])
   const [stories, setStories] = useState<any[]>([])
 
-  const [newPhoto, setNewPhoto] = useState({ title: '', image_url: '' })
-  const [newVideo, setNewVideo] = useState({ title: '', youtube_url: '', description: '' })
-  const [newNews, setNewNews] = useState({ title: '', content: '', image_url: '', date: '' })
-  const [newEvent, setNewEvent] = useState({ title: '', date: '', location: '', description: '', image_url: '' })
-  const [newStory, setNewStory] = useState({ title: '', youtube_url: '', description: '', date: '' })
+  const [newPhoto, setNewPhoto] = useState({ title: '', image_url: '', image_source: 'upload' as 'upload' | 'link' })
+  const [newVideo, setNewVideo] = useState({ title: '', video_url: '', video_source: 'youtube' as 'youtube' | 'upload' | 'link', description: '' })
+  const [newNews, setNewNews] = useState({ title: '', content: '', image_url: '', image_source: 'upload' as 'upload' | 'link', date: '' })
+  const [newEvent, setNewEvent] = useState({ title: '', date: '', location: '', description: '', image_url: '', image_source: 'upload' as 'upload' | 'link' })
+  const [newStory, setNewStory] = useState({ title: '', video_url: '', video_source: 'youtube' as 'youtube' | 'upload' | 'link', description: '', date: '' })
 
   useEffect(() => {
     fetchAllMedia()
@@ -76,15 +77,19 @@ export default function MediaGallery() {
   }
 
   const addVideo = async () => {
-    if (!newVideo.title || !newVideo.youtube_url) {
-      toast.error('Title and YouTube URL are required')
+    if (!newVideo.title || !newVideo.video_url) {
+      toast.error('Title and video URL are required')
       return
     }
     try {
-      const { error } = await supabase.from('media_videos').insert(newVideo)
+      const { error } = await supabase.from('media_videos').insert({
+        title: newVideo.title,
+        youtube_url: newVideo.video_url,
+        description: newVideo.description
+      })
       if (error) throw error
       toast.success('Video added')
-      setNewVideo({ title: '', youtube_url: '', description: '' })
+      setNewVideo({ title: '', video_url: '', video_source: 'youtube', description: '' })
       fetchAllMedia()
     } catch (error) {
       toast.error('Failed to add video')
@@ -124,15 +129,20 @@ export default function MediaGallery() {
   }
 
   const addStory = async () => {
-    if (!newStory.title || !newStory.youtube_url) {
-      toast.error('Title and YouTube URL are required')
+    if (!newStory.title || !newStory.video_url) {
+      toast.error('Title and video URL are required')
       return
     }
     try {
-      const { error } = await supabase.from('media_stories').insert(newStory)
+      const { error } = await supabase.from('media_stories').insert({
+        title: newStory.title,
+        youtube_url: newStory.video_url,
+        description: newStory.description,
+        date: newStory.date
+      })
       if (error) throw error
       toast.success('Story added')
-      setNewStory({ title: '', youtube_url: '', description: '', date: '' })
+      setNewStory({ title: '', video_url: '', video_source: 'youtube', description: '', date: '' })
       fetchAllMedia()
     } catch (error) {
       toast.error('Failed to add story')
@@ -192,7 +202,7 @@ export default function MediaGallery() {
           <Card>
             <CardHeader>
               <CardTitle>Photo Gallery</CardTitle>
-              <CardDescription>Upload and manage photos</CardDescription>
+              <CardDescription>Upload photos or use external links (Google Drive, etc.)</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -205,15 +215,40 @@ export default function MediaGallery() {
                   />
                 </div>
                 <div>
-                  <Label>Image</Label>
-                  <Input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0]
-                      if (file) handleImageUpload(file, 'photo')
-                    }}
-                  />
+                  <Label>Source</Label>
+                  <Select value={newPhoto.image_source} onValueChange={(value: 'upload' | 'link') => setNewPhoto({ ...newPhoto, image_source: value, image_url: '' })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="upload">Upload Image</SelectItem>
+                      <SelectItem value="link">External Link (Drive, etc.)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="md:col-span-3">
+                  {newPhoto.image_source === 'upload' ? (
+                    <div>
+                      <Label>Upload Image</Label>
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          if (file) handleImageUpload(file, 'photo')
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div>
+                      <Label>Image URL</Label>
+                      <Input
+                        value={newPhoto.image_url}
+                        onChange={(e) => setNewPhoto({ ...newPhoto, image_url: e.target.value })}
+                        placeholder="https://drive.google.com/file/d/..."
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="md:col-span-3">
                   <Button onClick={addPhoto} className="w-full">
@@ -244,7 +279,7 @@ export default function MediaGallery() {
           <Card>
             <CardHeader>
               <CardTitle>Video Gallery</CardTitle>
-              <CardDescription>Add YouTube videos</CardDescription>
+              <CardDescription>Add YouTube videos, upload, or use external links</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -257,12 +292,48 @@ export default function MediaGallery() {
                   />
                 </div>
                 <div>
-                  <Label>YouTube URL</Label>
-                  <Input
-                    value={newVideo.youtube_url}
-                    onChange={(e) => setNewVideo({ ...newVideo, youtube_url: e.target.value })}
-                    placeholder="https://youtube.com/watch?v=..."
-                  />
+                  <Label>Source</Label>
+                  <Select value={newVideo.video_source} onValueChange={(value: 'youtube' | 'upload' | 'link') => setNewVideo({ ...newVideo, video_source: value, video_url: '' })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="youtube">YouTube URL</SelectItem>
+                      <SelectItem value="upload">Upload Video</SelectItem>
+                      <SelectItem value="link">External Link (Drive, etc.)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="md:col-span-2">
+                  {newVideo.video_source === 'youtube' ? (
+                    <div>
+                      <Label>YouTube URL</Label>
+                      <Input
+                        value={newVideo.video_url}
+                        onChange={(e) => setNewVideo({ ...newVideo, video_url: e.target.value })}
+                        placeholder="https://youtube.com/watch?v=..."
+                      />
+                    </div>
+                  ) : newVideo.video_source === 'upload' ? (
+                    <div>
+                      <Label>Upload Video</Label>
+                      <Input
+                        type="file"
+                        accept="video/*"
+                        disabled
+                      />
+                      <p className="text-xs text-smile-charcoal/60 mt-1">Video upload coming soon - use YouTube or external link for now</p>
+                    </div>
+                  ) : (
+                    <div>
+                      <Label>Video URL</Label>
+                      <Input
+                        value={newVideo.video_url}
+                        onChange={(e) => setNewVideo({ ...newVideo, video_url: e.target.value })}
+                        placeholder="https://drive.google.com/file/d/..."
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="md:col-span-2">
                   <Label>Description</Label>
@@ -307,7 +378,7 @@ export default function MediaGallery() {
           <Card>
             <CardHeader>
               <CardTitle>News & Updates</CardTitle>
-              <CardDescription>Manage news articles</CardDescription>
+              <CardDescription>Manage news articles with images</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -335,15 +406,40 @@ export default function MediaGallery() {
                   />
                 </div>
                 <div>
-                  <Label>Image</Label>
-                  <Input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0]
-                      if (file) handleImageUpload(file, 'news')
-                    }}
-                  />
+                  <Label>Image Source</Label>
+                  <Select value={newNews.image_source} onValueChange={(value: 'upload' | 'link') => setNewNews({ ...newNews, image_source: value, image_url: '' })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="upload">Upload Image</SelectItem>
+                      <SelectItem value="link">External Link (Drive, etc.)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="md:col-span-2">
+                  {newNews.image_source === 'upload' ? (
+                    <div>
+                      <Label>Upload Image</Label>
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          if (file) handleImageUpload(file, 'news')
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div>
+                      <Label>Image URL</Label>
+                      <Input
+                        value={newNews.image_url}
+                        onChange={(e) => setNewNews({ ...newNews, image_url: e.target.value })}
+                        placeholder="https://drive.google.com/file/d/..."
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="md:col-span-2">
                   <Button onClick={addNews} className="w-full">
@@ -375,7 +471,7 @@ export default function MediaGallery() {
           <Card>
             <CardHeader>
               <CardTitle>Events</CardTitle>
-              <CardDescription>Manage organization events</CardDescription>
+              <CardDescription>Manage organization events with images</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -402,15 +498,40 @@ export default function MediaGallery() {
                   />
                 </div>
                 <div>
-                  <Label>Image</Label>
-                  <Input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0]
-                      if (file) handleImageUpload(file, 'event')
-                    }}
-                  />
+                  <Label>Image Source</Label>
+                  <Select value={newEvent.image_source} onValueChange={(value: 'upload' | 'link') => setNewEvent({ ...newEvent, image_source: value, image_url: '' })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="upload">Upload Image</SelectItem>
+                      <SelectItem value="link">External Link (Drive, etc.)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="md:col-span-2">
+                  {newEvent.image_source === 'upload' ? (
+                    <div>
+                      <Label>Upload Image</Label>
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          if (file) handleImageUpload(file, 'event')
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div>
+                      <Label>Image URL</Label>
+                      <Input
+                        value={newEvent.image_url}
+                        onChange={(e) => setNewEvent({ ...newEvent, image_url: e.target.value })}
+                        placeholder="https://drive.google.com/file/d/..."
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="md:col-span-2">
                   <Label>Description</Label>
@@ -451,7 +572,7 @@ export default function MediaGallery() {
           <Card>
             <CardHeader>
               <CardTitle>Stories from Communities</CardTitle>
-              <CardDescription>Add community stories with YouTube videos</CardDescription>
+              <CardDescription>Add community stories with videos</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -463,12 +584,48 @@ export default function MediaGallery() {
                   />
                 </div>
                 <div>
-                  <Label>YouTube URL</Label>
-                  <Input
-                    value={newStory.youtube_url}
-                    onChange={(e) => setNewStory({ ...newStory, youtube_url: e.target.value })}
-                    placeholder="https://youtube.com/watch?v=..."
-                  />
+                  <Label>Video Source</Label>
+                  <Select value={newStory.video_source} onValueChange={(value: 'youtube' | 'upload' | 'link') => setNewStory({ ...newStory, video_source: value, video_url: '' })}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="youtube">YouTube URL</SelectItem>
+                      <SelectItem value="upload">Upload Video</SelectItem>
+                      <SelectItem value="link">External Link (Drive, etc.)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="md:col-span-2">
+                  {newStory.video_source === 'youtube' ? (
+                    <div>
+                      <Label>YouTube URL</Label>
+                      <Input
+                        value={newStory.video_url}
+                        onChange={(e) => setNewStory({ ...newStory, video_url: e.target.value })}
+                        placeholder="https://youtube.com/watch?v=..."
+                      />
+                    </div>
+                  ) : newStory.video_source === 'upload' ? (
+                    <div>
+                      <Label>Upload Video</Label>
+                      <Input
+                        type="file"
+                        accept="video/*"
+                        disabled
+                      />
+                      <p className="text-xs text-smile-charcoal/60 mt-1">Video upload coming soon - use YouTube or external link for now</p>
+                    </div>
+                  ) : (
+                    <div>
+                      <Label>Video URL</Label>
+                      <Input
+                        value={newStory.video_url}
+                        onChange={(e) => setNewStory({ ...newStory, video_url: e.target.value })}
+                        placeholder="https://drive.google.com/file/d/..."
+                      />
+                    </div>
+                  )}
                 </div>
                 <div>
                   <Label>Date</Label>

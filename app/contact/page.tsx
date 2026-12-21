@@ -32,16 +32,16 @@ export default function ContactPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-smile-charcoal/70 mb-2">For general inquiries:</p>
-                <a href="mailto:info@smileandshine.org" className="text-smile-purple hover:underline">
-                  info@smileandshine.org
+                <a href="mailto:info@smileandshinefoundation.org" className="text-smile-purple hover:underline">
+                  info@smileandshinefoundation.org
                 </a>
-                <p className="text-smile-charcoal/70 mt-4 mb-2">For support:</p>
-                <a href="mailto:support@smileandshine.org" className="text-smile-purple hover:underline">
-                  support@smileandshine.org
+                <p className="text-smile-charcoal/70 mt-4 mb-2">For grants:</p>
+                <a href="mailto:grants@smileandshinefoundation.org" className="text-smile-purple hover:underline">
+                  grants@smileandshinefoundation.org
                 </a>
                 <p className="text-smile-charcoal/70 mt-4 mb-2">For partnerships:</p>
-                <a href="mailto:partnerships@smileandshine.org" className="text-smile-purple hover:underline">
-                  partnerships@smileandshine.org
+                <a href="mailto:admin@smileandshinefoundation.org" className="text-smile-purple hover:underline">
+                  admin@smileandshinefoundation.org
                 </a>
               </CardContent>
             </Card>

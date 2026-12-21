@@ -52,7 +52,7 @@ export function SmileHeader() {
         { label: 'Who We Are', href: '#who-we-are' },
         { label: 'Mission and Vision', href: '#mission-vision' },
         { label: 'Our Values', href: '#values' },
-        { label: 'Our Leadership', href: '#leadership' },
+        { label: 'Our Leadership', href: '/leadership' },
         { label: 'Our Approach', href: '#approach' },
         { label: 'Our Partners', href: '/partners' },
       ],
@@ -77,16 +77,16 @@ export function SmileHeader() {
       dropdown: [
         { label: 'Photo Gallery', href: '#gallery' },
         { label: 'Videos', href: '#videos' },
-        { label: 'News and Updates', href: '#news' },
-        { label: 'Events', href: '#events' },
+        { label: 'News and Updates', href: '/news' },
+        { label: 'Events', href: '/events' },
         { label: 'Stories from the Community', href: '#stories' },
       ],
     },
     {
       label: 'Resources',
       dropdown: [
-        { label: 'Publications', href: '#publications' },
-        { label: 'Annual Reports', href: '#annual-reports' },
+        { label: 'Publications', href: '/publications' },
+        { label: 'Annual Reports', href: '/annual-reports' },
         { label: 'Policy Documents', href: '#policies' },
         { label: 'Research and Reports', href: '#research' },
         { label: 'Educational Materials', href: '#education-materials' },
@@ -95,14 +95,14 @@ export function SmileHeader() {
     {
       label: 'Get Involved',
       dropdown: [
-        { label: 'Volunteer With Us', href: '#volunteer' },
+        { label: 'Volunteer With Us', href: '/volunteer' },
         { label: 'Become a Member', href: '#membership' },
-        { label: 'Partner With Us', href: '#partnership' },
+        { label: 'Partner With Us', href: '/partner' },
         { label: 'Support Our Work', href: '#support' },
-        { label: 'Donate', href: '#donate' },
+        { label: 'Donate', href: '/donate' },
       ],
     },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Contact', href: '/contact' },
   ]
 
   const handleNavClick = (href: string) => {

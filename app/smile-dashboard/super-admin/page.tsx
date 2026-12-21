@@ -70,6 +70,7 @@ export default function SuperAdminDashboard() {
         { id: 'user-management', label: 'User Management', icon: Users },
         { id: 'staff-management', label: 'Staff Management', icon: Users },
         { id: 'team-management', label: 'Team Management', icon: Users },
+        { id: 'leadership-management', label: 'Leadership Management', icon: Users },
         { id: 'roles-permissions', label: 'Roles and Permissions', icon: Shield },
       ]
     },
@@ -238,6 +239,8 @@ export default function SuperAdminDashboard() {
                                 window.location.href = '/smile-dashboard/super-admin/staff-management'
                               } else if (item.id === 'team-management') {
                                 window.location.href = '/smile-dashboard/super-admin/team-management'
+                              } else if (item.id === 'leadership-management') {
+                                window.location.href = '/smile-dashboard/super-admin/leadership-management'
                               } else if (item.id === 'org-profile') {
                                 window.location.href = '/smile-dashboard/super-admin/organization'
                               } else if (item.id === 'content-thematic-areas') {
