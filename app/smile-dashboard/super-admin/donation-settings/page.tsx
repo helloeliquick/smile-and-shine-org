@@ -11,19 +11,38 @@ import { toast } from 'sonner'
 import { Save, RefreshCw } from 'lucide-react'
 import { useSmileAuth } from '@/contexts/SmileAuthContext'
 
+// SQL to create donation_settings table:
+/*
+CREATE TABLE IF NOT EXISTS donation_settings (
+  id TEXT PRIMARY KEY DEFAULT 'default',
+  paybill_number TEXT,
+  account_number TEXT,
+  bank_name TEXT,
+  bank_account_number TEXT,
+  bank_account_name TEXT,
+  bank_branch TEXT,
+  donation_message TEXT,
+  show_mpesa BOOLEAN DEFAULT true,
+  show_bank BOOLEAN DEFAULT true,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+ALTER TABLE donation_settings DISABLE ROW LEVEL SECURITY;
+*/
+
 export default function DonationSettingsPage() {
   const { supabase } = useSmileAuth()
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [settings, setSettings] = useState({
-    till_number: '',
-    till_account_name: '',
+    paybill_number: '',
+    account_number: '',
     bank_name: '',
     bank_account_number: '',
     bank_account_name: '',
     bank_branch: '',
     donation_message: '',
-    show_till: true,
+    show_mpesa: true,
     show_bank: true
   })
 
@@ -41,14 +60,14 @@ export default function DonationSettingsPage() {
 
       if (data) {
         setSettings({
-          till_number: data.till_number || '',
-          till_account_name: data.till_account_name || '',
+          paybill_number: data.paybill_number || data.till_number || '',
+          account_number: data.account_number || data.till_account_name || '',
           bank_name: data.bank_name || '',
           bank_account_number: data.bank_account_number || '',
           bank_account_name: data.bank_account_name || '',
           bank_branch: data.bank_branch || '',
           donation_message: data.donation_message || '',
-          show_till: data.show_till !== false,
+          show_mpesa: data.show_mpesa !== false || data.show_till !== false,
           show_bank: data.show_bank !== false
         })
       }
@@ -66,7 +85,15 @@ export default function DonationSettingsPage() {
         .from('donation_settings')
         .upsert({
           id: 'default',
-          ...settings,
+          paybill_number: settings.paybill_number,
+          account_number: settings.account_number,
+          bank_name: settings.bank_name,
+          bank_account_number: settings.bank_account_number,
+          bank_account_name: settings.bank_account_name,
+          bank_branch: settings.bank_branch,
+          donation_message: settings.donation_message,
+          show_mpesa: settings.show_mpesa,
+          show_bank: settings.show_bank,
           updated_at: new Date().toISOString()
         })
 
@@ -98,30 +125,30 @@ export default function DonationSettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>M-Pesa Till Number</CardTitle>
-          <CardDescription>Configure M-Pesa Till number for donations</CardDescription>
+          <CardTitle>M-Pesa Paybill & Account</CardTitle>
+          <CardDescription>Configure M-Pesa Paybill number and account for donations</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center space-x-2">
             <Switch
-              checked={settings.show_till}
-              onCheckedChange={(checked) => setSettings({ ...settings, show_till: checked })}
+              checked={settings.show_mpesa}
+              onCheckedChange={(checked) => setSettings({ ...settings, show_mpesa: checked })}
             />
-            <Label>Show Till Number Option</Label>
+            <Label>Show M-Pesa Option</Label>
           </div>
           <div>
-            <Label>Till Number</Label>
+            <Label>Paybill Number</Label>
             <Input
-              value={settings.till_number}
-              onChange={(e) => setSettings({ ...settings, till_number: e.target.value })}
-              placeholder="e.g., 1234567"
+              value={settings.paybill_number}
+              onChange={(e) => setSettings({ ...settings, paybill_number: e.target.value })}
+              placeholder="e.g., 400200"
             />
           </div>
           <div>
-            <Label>Account Name</Label>
+            <Label>Account Number</Label>
             <Input
-              value={settings.till_account_name}
-              onChange={(e) => setSettings({ ...settings, till_account_name: e.target.value })}
+              value={settings.account_number}
+              onChange={(e) => setSettings({ ...settings, account_number: e.target.value })}
               placeholder="e.g., Smile & Shine Foundation"
             />
           </div>
