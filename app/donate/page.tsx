@@ -60,7 +60,7 @@ export default function DonatePage() {
           email: formData.email,
           phone: formData.phone,
           amount: parseFloat(formData.amount),
-          payment_method: formData.paymentMethod === 'till' ? 'Till Number' : 'Bank Transfer',
+          payment_method: formData.paymentMethod === 'till' ? 'M-Pesa' : 'Bank Transfer',
           message: formData.message,
           status: 'Pending',
           donation_date: new Date().toISOString()
@@ -117,12 +117,12 @@ export default function DonatePage() {
                     onValueChange={(value) => setFormData({ ...formData, paymentMethod: value })}
                     className="grid grid-cols-2 gap-4 mt-2"
                   >
-                    {settings?.show_till !== false && (
+                    {settings?.show_mpesa !== false && (
                       <div className="flex items-center space-x-2 border p-4 rounded-lg hover:border-smile-purple cursor-pointer">
                         <RadioGroupItem value="till" id="till" />
                         <label htmlFor="till" className="flex items-center space-x-2 cursor-pointer flex-1">
                           <CreditCard className="w-5 h-5" />
-                          <span>Till Number</span>
+                          <span>M-Pesa</span>
                         </label>
                       </div>
                     )}
@@ -142,9 +142,9 @@ export default function DonatePage() {
                 <div className="bg-smile-lavender/50 p-6 rounded-lg">
                   {formData.paymentMethod === 'till' ? (
                     <div>
-                      <Label className="text-smile-purple font-semibold mb-2">Till Number</Label>
-                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.till_number || 'Contact us for details'}</p>
-                      <p className="text-sm text-smile-charcoal/60 mt-1">{settings?.till_account_name || 'Smile & Shine Foundation'}</p>
+                      <Label className="text-smile-purple font-semibold mb-2">Paybill Number</Label>
+                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.paybill_number || settings?.till_number || 'Contact us for details'}</p>
+                      <p className="text-sm text-smile-charcoal/60 mt-1">{settings?.account_number || settings?.till_account_name || 'Smile & Shine Foundation'}</p>
                     </div>
                   ) : (
                     <div>
