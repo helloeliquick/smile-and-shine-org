@@ -7,35 +7,12 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Switch } from '@/components/ui/switch'
-import { createClient } from '@supabase/supabase-js'
 import { toast } from 'sonner'
 import { Save, RefreshCw } from 'lucide-react'
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
-
-// SQL to create donation_settings table:
-/*
-CREATE TABLE IF NOT EXISTS donation_settings (
-  id TEXT PRIMARY KEY DEFAULT 'default',
-  till_number TEXT,
-  till_account_name TEXT,
-  bank_name TEXT,
-  bank_account_number TEXT,
-  bank_account_name TEXT,
-  bank_branch TEXT,
-  donation_message TEXT,
-  show_till BOOLEAN DEFAULT true,
-  show_bank BOOLEAN DEFAULT true,
-  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
-ALTER TABLE donation_settings DISABLE ROW LEVEL SECURITY;
-*/
+import { useSmileAuth } from '@/contexts/SmileAuthContext'
 
 export default function DonationSettingsPage() {
+  const { supabase } = useSmileAuth()
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [settings, setSettings] = useState({
@@ -73,6 +50,22 @@ export default function DonationSettingsPage() {
           donation_message: data.donation_message || '',
           show_till: data.show_till !== false,
           show_bank: data.show_bank !== false
+        })
+      }
+    } catch (error) {
+      console.error('Error fetching settings:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+          till_account_name: '',
+          bank_name: '',
+          bank_account_number: '',
+          bank_account_name: '',
+          bank_branch: '',
+          donation_message: '',
+          show_till: true,
+          show_bank: true
         })
       }
     } catch (error) {
