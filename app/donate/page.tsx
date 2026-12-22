@@ -142,17 +142,16 @@ export default function DonatePage() {
                 <div className="bg-smile-lavender/50 p-6 rounded-lg">
                   {formData.paymentMethod === 'till' ? (
                     <div>
-                      <Label className="text-smile-purple font-semibold mb-2">Paybill Number</Label>
+                      <Label className="text-smile-purple font-semibold mb-2">M-Pesa Paybill</Label>
                       <p className="text-2xl font-bold text-smile-charcoal">{settings?.paybill_number || settings?.till_number || 'Contact us for details'}</p>
-                      <p className="text-sm text-smile-charcoal/60 mt-1">{settings?.account_number || settings?.till_account_name || 'Smile & Shine Foundation'}</p>
+                      <p className="text-sm text-smile-charcoal/60 mt-1">Account: {settings?.account_number || settings?.till_account_name || 'Smile & Shine Foundation'}</p>
                     </div>
                   ) : (
                     <div>
                       <Label className="text-smile-purple font-semibold mb-2">Bank Account Details</Label>
                       <div className="space-y-1 text-smile-charcoal">
-                        <p><span className="font-semibold">Bank:</span> {settings?.bank_name || 'Contact us for details'}</p>
-                        <p><span className="font-semibold">Account Name:</span> {settings?.bank_account_name || 'Smile & Shine Foundation'}</p>
-                        <p><span className="font-semibold">Account Number:</span> {settings?.bank_account_number || 'Contact us for details'}</p>
+                        <p><span className="font-semibold">Bank Account:</span> {settings?.bank_account_number || 'Contact us for details'}</p>
+                        <p><span className="font-semibold">Bank Name:</span> {settings?.bank_name || 'Contact us for details'}</p>
                         {settings?.bank_branch && <p><span className="font-semibold">Branch:</span> {settings.bank_branch}</p>}
                       </div>
                     </div>

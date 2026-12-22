@@ -36,6 +36,7 @@ export default function DonationSettingsPage() {
   const [saving, setSaving] = useState(false)
   const [settings, setSettings] = useState({
     paybill_number: '',
+    till_number: '',
     account_number: '',
     bank_name: '',
     bank_account_number: '',
@@ -61,6 +62,7 @@ export default function DonationSettingsPage() {
       if (data) {
         setSettings({
           paybill_number: data.paybill_number || data.till_number || '',
+          till_number: data.till_number || '',
           account_number: data.account_number || data.till_account_name || '',
           bank_name: data.bank_name || '',
           bank_account_number: data.bank_account_number || '',
@@ -145,7 +147,15 @@ export default function DonationSettingsPage() {
             />
           </div>
           <div>
-            <Label>Account Number</Label>
+            <Label>Till Number (Optional)</Label>
+            <Input
+              value={settings.till_number}
+              onChange={(e) => setSettings({ ...settings, till_number: e.target.value })}
+              placeholder="e.g., 123456"
+            />
+          </div>
+          <div>
+            <Label>Account Number / Name</Label>
             <Input
               value={settings.account_number}
               onChange={(e) => setSettings({ ...settings, account_number: e.target.value })}
