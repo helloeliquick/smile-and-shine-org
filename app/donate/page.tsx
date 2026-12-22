@@ -143,8 +143,8 @@ export default function DonatePage() {
                   {formData.paymentMethod === 'till' ? (
                     <div>
                       <Label className="text-smile-purple font-semibold mb-2">M-Pesa Paybill</Label>
-                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.paybill_number || settings?.till_number || 'Contact us for details'}</p>
-                      <p className="text-sm text-smile-charcoal/60 mt-1">Account: {settings?.account_number || settings?.till_account_name || 'Smile & Shine Foundation'}</p>
+                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.till_number || settings?.paybill_number || 'Contact us for details'}</p>
+                      <p className="text-sm text-smile-charcoal/60 mt-1">Account: {settings?.till_account_name || settings?.account_number || 'Smile & Shine Foundation'}</p>
                     </div>
                   ) : (
                     <div>
