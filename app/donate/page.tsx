@@ -15,7 +15,7 @@ export default function DonatePage() {
   const [loading, setLoading] = useState(false)
   const [settings, setSettings] = useState<any>(null)
   const [formData, setFormData] = useState({
-    paymentMethod: 'till',
+    paymentMethod: 'mpesa',
     fullName: '',
     email: '',
     phone: '',
@@ -60,7 +60,7 @@ export default function DonatePage() {
           email: formData.email,
           phone: formData.phone,
           amount: parseFloat(formData.amount),
-          payment_method: formData.paymentMethod === 'till' ? 'M-Pesa' : 'Bank Transfer',
+          payment_method: formData.paymentMethod === 'mpesa' ? 'M-Pesa' : 'Bank Transfer',
           message: formData.message,
           status: 'Pending',
           donation_date: new Date().toISOString()
@@ -70,7 +70,7 @@ export default function DonatePage() {
 
       toast.success('Thank you for your donation! We will contact you shortly.')
       setFormData({
-        paymentMethod: 'till',
+        paymentMethod: 'mpesa',
         fullName: '',
         email: '',
         phone: '',
@@ -119,8 +119,8 @@ export default function DonatePage() {
                   >
                     {settings?.show_mpesa !== false && (
                       <div className="flex items-center space-x-2 border p-4 rounded-lg hover:border-smile-purple cursor-pointer">
-                        <RadioGroupItem value="till" id="till" />
-                        <label htmlFor="till" className="flex items-center space-x-2 cursor-pointer flex-1">
+                        <RadioGroupItem value="mpesa" id="mpesa" />
+                        <label htmlFor="mpesa" className="flex items-center space-x-2 cursor-pointer flex-1">
                           <CreditCard className="w-5 h-5" />
                           <span>M-Pesa</span>
                         </label>
@@ -140,11 +140,11 @@ export default function DonatePage() {
 
                 {/* Payment Details */}
                 <div className="bg-smile-lavender/50 p-6 rounded-lg">
-                  {formData.paymentMethod === 'till' ? (
+                  {formData.paymentMethod === 'mpesa' ? (
                     <div>
                       <Label className="text-smile-purple font-semibold mb-2">M-Pesa Paybill</Label>
-                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.till_number || settings?.paybill_number || 'Contact us for details'}</p>
-                      <p className="text-sm text-smile-charcoal/60 mt-1">Account: {settings?.till_account_name || settings?.account_number || 'Smile & Shine Foundation'}</p>
+                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.paybill_number || 'Contact us for details'}</p>
+                      <p className="text-sm text-smile-charcoal/60 mt-1">Account: {settings?.account_number || 'Smile & Shine Foundation'}</p>
                     </div>
                   ) : (
                     <div>

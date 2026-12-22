@@ -36,7 +36,6 @@ export default function DonationSettingsPage() {
   const [saving, setSaving] = useState(false)
   const [settings, setSettings] = useState({
     paybill_number: '',
-    till_number: '',
     account_number: '',
     bank_name: '',
     bank_account_number: '',
@@ -61,15 +60,14 @@ export default function DonationSettingsPage() {
 
       if (data) {
         setSettings({
-          paybill_number: data.paybill_number || data.till_number || '',
-          till_number: data.till_number || '',
-          account_number: data.account_number || data.till_account_name || '',
+          paybill_number: data.paybill_number || '',
+          account_number: data.account_number || '',
           bank_name: data.bank_name || '',
           bank_account_number: data.bank_account_number || '',
           bank_account_name: data.bank_account_name || '',
           bank_branch: data.bank_branch || '',
           donation_message: data.donation_message || '',
-          show_mpesa: data.show_mpesa !== false || data.show_till !== false,
+          show_mpesa: data.show_mpesa !== false,
           show_bank: data.show_bank !== false
         })
       }
@@ -88,16 +86,13 @@ export default function DonationSettingsPage() {
         .upsert({
           id: 'default',
           paybill_number: settings.paybill_number,
-          till_number: settings.till_number,
           account_number: settings.account_number,
-          till_account_name: settings.account_number,
           bank_name: settings.bank_name,
           bank_account_number: settings.bank_account_number,
           bank_account_name: settings.bank_account_name,
           bank_branch: settings.bank_branch,
           donation_message: settings.donation_message,
           show_mpesa: settings.show_mpesa,
-          show_till: settings.show_mpesa,
           show_bank: settings.show_bank,
           updated_at: new Date().toISOString()
         })
@@ -147,14 +142,6 @@ export default function DonationSettingsPage() {
               value={settings.paybill_number}
               onChange={(e) => setSettings({ ...settings, paybill_number: e.target.value })}
               placeholder="e.g., 400200"
-            />
-          </div>
-          <div>
-            <Label>Till Number (Optional)</Label>
-            <Input
-              value={settings.till_number}
-              onChange={(e) => setSettings({ ...settings, till_number: e.target.value })}
-              placeholder="e.g., 123456"
             />
           </div>
           <div>
