@@ -58,22 +58,6 @@ export default function DonationSettingsPage() {
       setLoading(false)
     }
   }
-          till_account_name: '',
-          bank_name: '',
-          bank_account_number: '',
-          bank_account_name: '',
-          bank_branch: '',
-          donation_message: '',
-          show_till: true,
-          show_bank: true
-        })
-      }
-    } catch (error) {
-      console.error('Error fetching settings:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const saveSettings = async () => {
     setSaving(true)
