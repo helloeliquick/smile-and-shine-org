@@ -88,13 +88,16 @@ export default function DonationSettingsPage() {
         .upsert({
           id: 'default',
           paybill_number: settings.paybill_number,
+          till_number: settings.till_number,
           account_number: settings.account_number,
+          till_account_name: settings.account_number,
           bank_name: settings.bank_name,
           bank_account_number: settings.bank_account_number,
           bank_account_name: settings.bank_account_name,
           bank_branch: settings.bank_branch,
           donation_message: settings.donation_message,
           show_mpesa: settings.show_mpesa,
+          show_till: settings.show_mpesa,
           show_bank: settings.show_bank,
           updated_at: new Date().toISOString()
         })
