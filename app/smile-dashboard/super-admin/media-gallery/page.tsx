@@ -62,12 +62,16 @@ export default function MediaGallery() {
       return
     }
     try {
-      const { error } = await supabase.from('media_photos').insert(newPhoto)
+      const { error } = await supabase.from('media_photos').insert({
+        title: newPhoto.title,
+        image_url: newPhoto.image_url
+      })
       if (error) throw error
       toast.success('Photo added')
-      setNewPhoto({ title: '', image_url: '' })
+      setNewPhoto({ title: '', image_url: '', image_source: 'upload' })
       fetchAllMedia()
     } catch (error) {
+      console.error('Error adding photo:', error)
       toast.error('Failed to add photo')
     }
   }
@@ -88,6 +92,7 @@ export default function MediaGallery() {
       setNewVideo({ title: '', video_url: '', video_source: 'youtube', description: '' })
       fetchAllMedia()
     } catch (error) {
+      console.error('Error adding video:', error)
       toast.error('Failed to add video')
     }
   }
@@ -98,12 +103,18 @@ export default function MediaGallery() {
       return
     }
     try {
-      const { error } = await supabase.from('media_news').insert(newNews)
+      const { error } = await supabase.from('media_news').insert({
+        title: newNews.title,
+        content: newNews.content,
+        image_url: newNews.image_url,
+        date: newNews.date
+      })
       if (error) throw error
       toast.success('News added')
-      setNewNews({ title: '', content: '', image_url: '', date: '' })
+      setNewNews({ title: '', content: '', image_url: '', image_source: 'upload', date: '' })
       fetchAllMedia()
     } catch (error) {
+      console.error('Error adding news:', error)
       toast.error('Failed to add news')
     }
   }
@@ -114,12 +125,19 @@ export default function MediaGallery() {
       return
     }
     try {
-      const { error } = await supabase.from('media_events').insert(newEvent)
+      const { error } = await supabase.from('media_events').insert({
+        title: newEvent.title,
+        date: newEvent.date,
+        location: newEvent.location,
+        description: newEvent.description,
+        image_url: newEvent.image_url
+      })
       if (error) throw error
       toast.success('Event added')
-      setNewEvent({ title: '', date: '', location: '', description: '', image_url: '' })
+      setNewEvent({ title: '', date: '', location: '', description: '', image_url: '', image_source: 'upload' })
       fetchAllMedia()
     } catch (error) {
+      console.error('Error adding event:', error)
       toast.error('Failed to add event')
     }
   }
@@ -141,6 +159,7 @@ export default function MediaGallery() {
       setNewStory({ title: '', video_url: '', video_source: 'youtube', description: '', date: '' })
       fetchAllMedia()
     } catch (error) {
+      console.error('Error adding story:', error)
       toast.error('Failed to add story')
     }
   }
