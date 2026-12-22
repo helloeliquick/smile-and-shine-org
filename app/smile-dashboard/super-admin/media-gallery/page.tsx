@@ -13,11 +13,10 @@ import { createClient } from '@supabase/supabase-js'
 import { toast } from 'sonner'
 import { Plus, Trash2, RefreshCw, Upload, X, Image as ImageIcon, Youtube, FileText, Calendar } from 'lucide-react'
 import { uploadImage, deleteImage } from '@/lib/upload'
+import { useSmileAuth } from '@/contexts/SmileAuthContext'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+export default function MediaGallery() {
+  const { supabase } = useSmileAuth()
 
 export default function MediaGallery() {
   const [loading, setLoading] = useState(true)

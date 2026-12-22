@@ -25,6 +25,7 @@ interface AuthContextType {
   user: User | null
   profile: UserProfile | null
   loading: boolean
+  supabase: any
   login: (email: string, password: string) => Promise<{ error?: { message: string } | undefined; success?: boolean | undefined }>
   signup: (email: string, password: string, userData: any) => Promise<void>
   logout: () => Promise<void>
@@ -196,6 +197,7 @@ export function SmileAuthProvider({ children }: { children: React.ReactNode }) {
     user,
     profile,
     loading,
+    supabase,
     login,
     signup,
     logout,
