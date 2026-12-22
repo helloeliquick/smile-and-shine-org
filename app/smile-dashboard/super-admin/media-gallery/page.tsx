@@ -9,7 +9,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { createClient } from '@supabase/supabase-js'
 import { toast } from 'sonner'
 import { Plus, Trash2, RefreshCw, Upload, X, Image as ImageIcon, Youtube, FileText, Calendar } from 'lucide-react'
 import { uploadImage, deleteImage } from '@/lib/upload'
@@ -17,8 +16,6 @@ import { useSmileAuth } from '@/contexts/SmileAuthContext'
 
 export default function MediaGallery() {
   const { supabase } = useSmileAuth()
-
-export default function MediaGallery() {
   const [loading, setLoading] = useState(true)
   const [photos, setPhotos] = useState<any[]>([])
   const [videos, setVideos] = useState<any[]>([])
