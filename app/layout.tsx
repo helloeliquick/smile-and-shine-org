@@ -67,6 +67,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: '/smile-shine-logo.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
+      },
+      {
         url: '/icon-192x192.png?v=3',
         sizes: '192x192',
         type: 'image/png',

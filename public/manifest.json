@@ -1,13 +1,19 @@
 {
-  "name": "Eliquick - Learning Made Easy",
-  "short_name": "Eliquick",
-  "description": "Empowering students and educators with modern tools for better learning outcomes",
+  "name": "Smile & Shine Foundation",
+  "short_name": "Smile & Shine",
+  "description": "Empowering communities in West Pokot County, Kenya through advocacy, education, health promotion, environmental conservation and sustainable development.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#309898",
+  "theme_color": "#7041A6",
   "orientation": "portrait-primary",
   "icons": [
+    {
+      "src": "/smile-shine-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
     {
       "src": "/icon-192x192.png",
       "sizes": "192x192",
@@ -21,14 +27,21 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["education", "productivity"],
+  "categories": ["nonprofit", "community", "education", "health"],
   "screenshots": [],
   "shortcuts": [
     {
-      "name": "Dashboard",
-      "short_name": "Dashboard",
-      "description": "Go to your dashboard",
-      "url": "/dashboard",
+      "name": "Donate",
+      "short_name": "Donate",
+      "description": "Make a donation",
+      "url": "/donate",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Leadership",
+      "short_name": "Leadership",
+      "description": "View our leadership team",
+      "url": "/leadership",
       "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
     }
   ]
