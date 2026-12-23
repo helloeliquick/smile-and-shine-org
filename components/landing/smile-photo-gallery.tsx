@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { Image as ImageIcon } from 'lucide-react'
+import Image from 'next/image'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -67,10 +68,13 @@ export function SmilePhotoGallery() {
             {photos.map((photo) => (
               <div key={photo.id} className="group">
                 <div className="relative overflow-hidden rounded-xl shadow-lg">
-                  <img
+                  <Image
                     src={photo.image_url}
                     alt={photo.title}
+                    width={400}
+                    height={256}
                     className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
                   />
                 </div>
                 <p className="text-sm font-medium text-smile-charcoal mt-2">{photo.title}</p>

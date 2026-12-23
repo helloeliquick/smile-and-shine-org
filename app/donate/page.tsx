@@ -33,10 +33,14 @@ export default function DonatePage() {
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
         process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
       )
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('donation_settings')
         .select('*')
+        .eq('id', 'default')
         .single()
+      if (error) {
+        console.error('Error fetching settings:', error)
+      }
       if (data) setSettings(data)
     } catch (error) {
       console.error('Error fetching settings:', error)

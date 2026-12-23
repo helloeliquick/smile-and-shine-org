@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { User, Briefcase, Users, Crown, Building2, HeartHandshake } from 'lucide-react'
+import Image from 'next/image'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -108,10 +109,13 @@ export function SmileLeadership() {
         <div className="flex flex-col items-center p-4 bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
           <div className="w-16 h-16 rounded-full bg-smile-lavender flex items-center justify-center mb-2 overflow-hidden">
             {profile.profile_photo_url ? (
-              <img
+              <Image
                 src={profile.profile_photo_url}
                 alt={profile.full_name}
+                width={64}
+                height={64}
                 className="w-full h-full object-cover"
+                loading="lazy"
               />
             ) : (
               <Icon className="w-8 h-8 text-smile-purple" />
@@ -128,10 +132,13 @@ export function SmileLeadership() {
         <div className="bg-white rounded-xl shadow-lg p-8 text-center border-t-4 border-smile-green max-w-2xl mx-auto">
           <div className="w-32 h-32 rounded-full bg-smile-lavender flex items-center justify-center mx-auto mb-6 overflow-hidden">
             {profile.profile_photo_url ? (
-              <img
+              <Image
                 src={profile.profile_photo_url}
                 alt={profile.full_name}
+                width={128}
+                height={128}
                 className="w-full h-full object-cover"
+                loading="lazy"
               />
             ) : (
               <Icon className="w-16 h-16 text-smile-purple" />
@@ -150,10 +157,13 @@ export function SmileLeadership() {
       <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
         <div className="w-24 h-24 rounded-full bg-smile-lavender flex items-center justify-center mx-auto mb-4 overflow-hidden">
           {profile.profile_photo_url ? (
-            <img
+            <Image
               src={profile.profile_photo_url}
               alt={profile.full_name}
+              width={96}
+              height={96}
               className="w-full h-full object-cover"
+              loading="lazy"
             />
           ) : (
             <Icon className="w-12 h-12 text-smile-purple" />
