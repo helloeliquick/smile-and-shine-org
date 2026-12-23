@@ -143,15 +143,15 @@ export default function DonatePage() {
                   {formData.paymentMethod === 'mpesa' ? (
                     <div>
                       <Label className="text-smile-purple font-semibold mb-2">M-Pesa Paybill</Label>
-                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.paybill_number || 'Contact us for details'}</p>
-                      <p className="text-sm text-smile-charcoal/60 mt-1">Account: {settings?.account_number || 'Smile & Shine Foundation'}</p>
+                      <p className="text-2xl font-bold text-smile-charcoal">{settings?.paybill_number || ''}</p>
+                      <p className="text-sm text-smile-charcoal/60 mt-1">Account Number: {settings?.account_number || ''}</p>
                     </div>
                   ) : (
                     <div>
                       <Label className="text-smile-purple font-semibold mb-2">Bank Account Details</Label>
                       <div className="space-y-1 text-smile-charcoal">
-                        <p><span className="font-semibold">Bank Account:</span> {settings?.bank_account_number || 'Contact us for details'}</p>
-                        <p><span className="font-semibold">Bank Name:</span> {settings?.bank_name || 'Contact us for details'}</p>
+                        <p><span className="font-semibold">Bank Account:</span> {settings?.bank_account_number || ''}</p>
+                        <p><span className="font-semibold">Bank Name:</span> {settings?.bank_name || ''}</p>
                         {settings?.bank_branch && <p><span className="font-semibold">Branch:</span> {settings.bank_branch}</p>}
                       </div>
                     </div>
