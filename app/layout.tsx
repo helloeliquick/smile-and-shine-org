@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
-import { Analytics } from '@vercel/analytics/next'
+// Disabled Vercel Analytics to reduce bandwidth usage
+// import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from 'next-themes'
 import { Toaster } from 'sonner'
 import { SmileAuthProvider } from '@/contexts/SmileAuthContext'
@@ -125,7 +126,8 @@ export default function RootLayout({
                 {children}
               </Suspense>
               <Toaster position="bottom-right" />
-              <Analytics />
+              {/* Analytics disabled to reduce bandwidth usage */}
+              {/* <Analytics /> */}
             </ErrorBoundary>
           </ThemeProvider>
         </SmileAuthProvider>
