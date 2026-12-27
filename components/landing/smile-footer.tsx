@@ -137,7 +137,7 @@ export function SmileFooter() {
         {/* Social Media Icons - Above The Line */}
         <div className="flex gap-4 mb-4 justify-center md:justify-start">
           {socialLinks.facebook ? (
-            <a href={socialLinks.facebook} className="w-8 h-8 bg-[#1877F2] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="Facebook">
+            <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-[#1877F2] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="Facebook">
               <Facebook className="w-5 h-5 text-white" />
             </a>
           ) : (
@@ -146,7 +146,7 @@ export function SmileFooter() {
             </div>
           )}
           {socialLinks.twitter ? (
-            <a href={socialLinks.twitter} className="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="X (Twitter)">
+            <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="X (Twitter)">
               <Twitter className="w-5 h-5 text-white" />
             </a>
           ) : (
@@ -155,7 +155,7 @@ export function SmileFooter() {
             </div>
           )}
           {socialLinks.instagram ? (
-            <a href={socialLinks.instagram} className="w-8 h-8 bg-gradient-to-br from-[#833AB4] via-[#FD1D1D] to-[#F77737] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="Instagram">
+            <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-gradient-to-br from-[#833AB4] via-[#FD1D1D] to-[#F77737] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="Instagram">
               <Instagram className="w-5 h-5 text-white" />
             </a>
           ) : (
@@ -164,7 +164,7 @@ export function SmileFooter() {
             </div>
           )}
           {socialLinks.linkedin ? (
-            <a href={socialLinks.linkedin} className="w-8 h-8 bg-[#0A66C2] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="LinkedIn">
+            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-[#0A66C2] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="LinkedIn">
               <Linkedin className="w-5 h-5 text-white" />
             </a>
           ) : (
@@ -173,7 +173,7 @@ export function SmileFooter() {
             </div>
           )}
           {socialLinks.youtube ? (
-            <a href={socialLinks.youtube} className="w-8 h-8 bg-[#FF0000] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="YouTube">
+            <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-[#FF0000] rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" aria-label="YouTube">
               <Youtube className="w-5 h-5 text-white" />
             </a>
           ) : (

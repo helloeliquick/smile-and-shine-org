@@ -2,16 +2,20 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@supabase/supabase-js'
-import { Youtube, Heart, Calendar } from 'lucide-react'
+import { Youtube, Heart, Calendar, ChevronDown } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 )
 
+const STORIES_PER_PAGE = 6
+
 export function SmileStories() {
   const [stories, setStories] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [displayedCount, setDisplayedCount] = useState(STORIES_PER_PAGE)
 
   useEffect(() => {
     const fetchStories = async () => {
@@ -31,6 +35,13 @@ export function SmileStories() {
 
     fetchStories()
   }, [])
+
+  const displayedStories = stories.slice(0, displayedCount)
+  const hasMore = displayedCount < stories.length
+
+  const loadMore = () => {
+    setDisplayedCount(prev => prev + STORIES_PER_PAGE)
+  }
 
   const getYouTubeEmbedUrl = (url: string) => {
     const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/)
@@ -68,31 +79,45 @@ export function SmileStories() {
             <p className="text-smile-charcoal/60">Community stories will be displayed here once added by the administrator.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {stories.map((story) => (
-              <div key={story.id} className="bg-white rounded-xl shadow-lg overflow-hidden">
-                <div className="relative aspect-video bg-gray-100">
-                  <iframe
-                    src={getYouTubeEmbedUrl(story.youtube_url)}
-                    title={story.title}
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-2 text-sm text-smile-purple mb-2">
-                    <Calendar className="w-4 h-4" />
-                    {story.date}
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {displayedStories.map((story) => (
+                <div key={story.id} className="bg-white rounded-xl shadow-lg overflow-hidden">
+                  <div className="relative aspect-video bg-gray-100">
+                    <iframe
+                      src={getYouTubeEmbedUrl(story.youtube_url)}
+                      title={story.title}
+                      className="w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
                   </div>
-                  <h3 className="font-bold text-xl text-smile-charcoal mb-3">{story.title}</h3>
-                  {story.description && (
-                    <p className="text-smile-charcoal/70">{story.description}</p>
-                  )}
+                  <div className="p-6">
+                    <div className="flex items-center gap-2 text-sm text-smile-purple mb-2">
+                      <Calendar className="w-4 h-4" />
+                      {story.date}
+                    </div>
+                    <h3 className="font-bold text-xl text-smile-charcoal mb-3">{story.title}</h3>
+                    {story.description && (
+                      <p className="text-smile-charcoal/70">{story.description}</p>
+                    )}
+                  </div>
                 </div>
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="text-center mt-8">
+                <Button
+                  onClick={loadMore}
+                  className="bg-smile-purple hover:bg-smile-green text-white px-8 py-3 rounded-full"
+                >
+                  <ChevronDown className="w-4 h-4 mr-2" />
+                  Load More Stories ({stories.length - displayedCount} remaining)
+                </Button>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
     </div>

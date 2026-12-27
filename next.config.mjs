@@ -12,6 +12,8 @@ const nextConfig = {
     ],
     // DISABLE Vercel image optimization to reduce bandwidth
     unoptimized: true,
+    // Enable WebP format for better compression
+    formats: ['image/webp'],
   },
   experimental: {
     serverActions: {

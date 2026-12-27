@@ -2,17 +2,22 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@supabase/supabase-js'
-import { Image as ImageIcon } from 'lucide-react'
+import { Image as ImageIcon, ChevronDown } from 'lucide-react'
 import Image from 'next/image'
+import { Button } from '@/components/ui/button'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 )
 
+const PHOTOS_PER_PAGE = 12
+
 export function SmilePhotoGallery() {
   const [photos, setPhotos] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [currentPage, setCurrentPage] = useState(1)
+  const [displayedCount, setDisplayedCount] = useState(PHOTOS_PER_PAGE)
 
   useEffect(() => {
     const fetchPhotos = async () => {
@@ -32,6 +37,13 @@ export function SmilePhotoGallery() {
 
     fetchPhotos()
   }, [])
+
+  const displayedPhotos = photos.slice(0, displayedCount)
+  const hasMore = displayedCount < photos.length
+
+  const loadMore = () => {
+    setDisplayedCount(prev => prev + PHOTOS_PER_PAGE)
+  }
 
   if (loading) {
     return (
@@ -64,23 +76,37 @@ export function SmilePhotoGallery() {
             <p className="text-smile-charcoal/60">Photos will be displayed here once added by the administrator.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {photos.map((photo) => (
-              <div key={photo.id} className="group">
-                <div className="relative overflow-hidden rounded-xl shadow-lg">
-                  <Image
-                    src={photo.image_url}
-                    alt={photo.title}
-                    width={400}
-                    height={256}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {displayedPhotos.map((photo) => (
+                <div key={photo.id} className="group">
+                  <div className="relative overflow-hidden rounded-xl shadow-lg">
+                    <Image
+                      src={photo.image_url}
+                      alt={photo.title}
+                      width={400}
+                      height={256}
+                      className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="text-sm font-medium text-smile-charcoal mt-2">{photo.title}</p>
                 </div>
-                <p className="text-sm font-medium text-smile-charcoal mt-2">{photo.title}</p>
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="text-center mt-8">
+                <Button
+                  onClick={loadMore}
+                  className="bg-smile-purple hover:bg-smile-green text-white px-8 py-3 rounded-full"
+                >
+                  <ChevronDown className="w-4 h-4 mr-2" />
+                  Load More Photos ({photos.length - displayedCount} remaining)
+                </Button>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
     </div>

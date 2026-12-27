@@ -2,16 +2,20 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@supabase/supabase-js'
-import { Youtube, Play } from 'lucide-react'
+import { Youtube, Play, ChevronDown } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 )
 
+const VIDEOS_PER_PAGE = 6
+
 export function SmileVideoGallery() {
   const [videos, setVideos] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [displayedCount, setDisplayedCount] = useState(VIDEOS_PER_PAGE)
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -31,6 +35,13 @@ export function SmileVideoGallery() {
 
     fetchVideos()
   }, [])
+
+  const displayedVideos = videos.slice(0, displayedCount)
+  const hasMore = displayedCount < videos.length
+
+  const loadMore = () => {
+    setDisplayedCount(prev => prev + VIDEOS_PER_PAGE)
+  }
 
   const getYouTubeEmbedUrl = (url: string) => {
     const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/)
@@ -68,27 +79,41 @@ export function SmileVideoGallery() {
             <p className="text-smile-charcoal/60">Videos will be displayed here once added by the administrator.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {videos.map((video) => (
-              <div key={video.id} className="bg-white rounded-xl shadow-lg overflow-hidden">
-                <div className="relative aspect-video bg-gray-100">
-                  <iframe
-                    src={getYouTubeEmbedUrl(video.youtube_url)}
-                    title={video.title}
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {displayedVideos.map((video) => (
+                <div key={video.id} className="bg-white rounded-xl shadow-lg overflow-hidden">
+                  <div className="relative aspect-video bg-gray-100">
+                    <iframe
+                      src={getYouTubeEmbedUrl(video.youtube_url)}
+                      title={video.title}
+                      className="w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-bold text-smile-charcoal mb-2">{video.title}</h3>
+                    {video.description && (
+                      <p className="text-sm text-smile-charcoal/70 line-clamp-2">{video.description}</p>
+                    )}
+                  </div>
                 </div>
-                <div className="p-4">
-                  <h3 className="font-bold text-smile-charcoal mb-2">{video.title}</h3>
-                  {video.description && (
-                    <p className="text-sm text-smile-charcoal/70 line-clamp-2">{video.description}</p>
-                  )}
-                </div>
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="text-center mt-8">
+                <Button
+                  onClick={loadMore}
+                  className="bg-smile-purple hover:bg-smile-green text-white px-8 py-3 rounded-full"
+                >
+                  <ChevronDown className="w-4 h-4 mr-2" />
+                  Load More Videos ({videos.length - displayedCount} remaining)
+                </Button>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
     </div>

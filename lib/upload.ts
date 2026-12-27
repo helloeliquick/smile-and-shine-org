@@ -6,7 +6,7 @@ const supabase = createClient(
 )
 
 // Compress image before upload to reduce storage and bandwidth
-async function compressImage(file: File, maxWidth: number = 800, quality: number = 0.7): Promise<Blob> {
+async function compressImage(file: File, maxWidth: number = 600, quality: number = 0.65): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.readAsDataURL(file)
